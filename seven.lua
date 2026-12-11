@@ -29,7 +29,7 @@ for _, name in ipairs({ "SaverServersGui", "OpenSaverBtnGui" }) do
 end
 
 local savedConfig = {
-	autoShowGui = true,
+	autoShowGui = false,
 	aimbot = false,
 	esp = false,
 	fly = false,
@@ -41,7 +41,9 @@ local savedConfig = {
 	antiBoss = false,
 	flySpeed = 60,
 	walkSpeed = 32,
-	jumpPower = 75
+	jumpPower = 75,
+	lang = "uk",
+	theme = "blue"
 }
 
 local function loadSavedState()
@@ -67,9 +69,194 @@ local function loadSavedState()
 			savedConfig[k] = v
 		end
 	end
+
+	savedConfig.autoShowGui = false
+	savedConfig.aimbot = false
+	savedConfig.esp = false
+	savedConfig.fly = false
+	savedConfig.noclip = false
+	savedConfig.speedJump = false
+	savedConfig.autoPickup = false
+	savedConfig.antiKb = false
+	savedConfig.antiKill = false
+	savedConfig.antiBoss = false
 end
 
 loadSavedState()
+
+local themes = {
+	blue = {
+		accent = Color3.fromRGB(82, 134, 245),
+		activeTab = Color3.fromRGB(56, 108, 228),
+		stroke = Color3.fromRGB(70, 84, 118),
+		nameUk = "Синій",
+		nameEn = "Blue"
+	},
+	red = {
+		accent = Color3.fromRGB(224, 68, 92),
+		activeTab = Color3.fromRGB(185, 58, 82),
+		stroke = Color3.fromRGB(115, 66, 78),
+		nameUk = "Червоний",
+		nameEn = "Red"
+	},
+	emerald = {
+		accent = Color3.fromRGB(52, 186, 128),
+		activeTab = Color3.fromRGB(40, 148, 102),
+		stroke = Color3.fromRGB(60, 105, 88),
+		nameUk = "Смарагд",
+		nameEn = "Emerald"
+	},
+	purple = {
+		accent = Color3.fromRGB(154, 96, 238),
+		activeTab = Color3.fromRGB(124, 72, 206),
+		stroke = Color3.fromRGB(92, 74, 122),
+		nameUk = "Фіолет",
+		nameEn = "Purple"
+	}
+}
+
+local i18n = {
+	uk = {
+		title = "NEXUS SAVER & CHEAT GUI [E]",
+		reopen = "ВІДКРИТИ МЕНЮ [E]",
+		tabSavers = "СЕЙВЕРИ",
+		tabCheats = "ЧИТИ",
+		tabMove = "РУХ / ТП",
+		tabSettings = "НАЛАШТ",
+		pingPlayers = "Пінг: %d ms | Гравців: %d/%d%s",
+		onePlayer = " [1 ГРАВЕЦЬ]",
+		zeroSlots = " [0/9]",
+		refresh = "ОНОВИТИ",
+		zeroNine = "ДЕ 0/9",
+		tpPlayer = "ТП ГРАВЕЦЬ",
+		escape = "ВТЕЧА!",
+		statusReady = "Статус: усі функції ВИМК (анти-лаг)",
+		cheatInfo = "Клавіша E: меню | Усі модулі стартують ВИМК",
+		autoGuiTitle = "АВТО-ГУІ ПРИ ПЕРЕЗАХОДІ",
+		autoGuiDesc = "ГУІ автоматично з'являється після перезаходу",
+		autoPickupTitle = "АВТО-ПІДБІР (Auto Egg/Loot)",
+		autoPickupDesc = "Активує ближні ProximityPrompt без просідання FPS",
+		aimbotTitle = "АЇМБОТ (Aimbot)",
+		aimbotDesc = "Наводить камеру на найближчого гравця",
+		espTitle = "ЕСП (ESP Box + Нік)",
+		espDesc = "Підсвітка гравців крізь стіни та дистанція",
+		antiKbTitle = "АНТИ-ВІДКИД (No Knockback)",
+		antiKbDesc = "Прибирає відкидання та сторонні імпульси",
+		antiKillTitle = "АНТИ-ВБИВСТВО (Anti-Kill)",
+		antiKillDesc = "Захист від смерті, HP та падіння/Ragdoll",
+		antiBossTitle = "АНТИ-БОСИ (Egg Thief Safe)",
+		antiBossDesc = "Боси не чіпають при крадіжці яєць і втечі",
+		flyTitle = "ФЛАЙ (Fly)",
+		flyDesc = "Політ за камерою (WASD / джойстик)",
+		noclipTitle = "НОУКЛІП (Noclip)",
+		noclipDesc = "Проходження крізь стіни та перешкоди",
+		speedJumpTitle = "ШВИДКИЙ БІГ + СТРИБОК",
+		speedJumpDesc = "Підвищує швидкість пересування і висоту стрибка",
+		flySpeedLabel = "Швидкість Fly: %d",
+		footer = "E — меню • Усі чити ВИМК за замовчуванням",
+		on = "УВІМК",
+		off = "ВИМК",
+		langCardTitle = "МОВА ІНТЕРФЕЙСУ / LANGUAGE",
+		langCardDesc = "Перемикання мови меню між українською та англійською",
+		themeCardTitle = "КОЛІР ГУІ / GUI COLOR",
+		themeCardDesc = "Оберіть акцентний колір вікна та рамок",
+		resetCardTitle = "ВИМКНУТИ ВСІ ЧИТИ",
+		resetCardDesc = "Миттєво вимикає всі активні функції для підняття FPS",
+		resetBtn = "ВИМК ВСІ",
+		saverLine1 = "Сейвер %s (%s) • %s",
+		saverLine2 = "Пінг: %d ms | Гравців: %d/%d",
+		mapObj = "Об'єкт мапи",
+		autoCoord = "Авто-координата",
+		freeZone = "0 інших (вільно)",
+		nearOthers = "Інших поруч: %d",
+		tpFree = "ТП (0/9)",
+		tpBtn = "ТП",
+		hopLine1 = "Інший сервер • Перехід на новий сервер",
+		hopLine2 = "Зараз на сервері: %d/%d",
+		hopBtn = "ЗМІНИТИ",
+		saversLoaded = "Статус: сейвери 1-7 + 100 готові (на мапі: %d)",
+		charNotReady = "Статус: персонаж не готовий",
+		tpSaverDone = "Статус: ТП на Сейвер %s",
+		noOtherPlayers = "Статус: інших гравців немає",
+		tpToPlayer = "Статус: ТП до %s",
+		hoppingServer = "Статус: перехід на інший сервер...",
+		allOffDone = "Статус: усі чити вимкнено (FPS збережено)"
+	},
+	en = {
+		title = "NEXUS SAVER & CHEAT GUI [E]",
+		reopen = "OPEN MENU [E]",
+		tabSavers = "SAVERS",
+		tabCheats = "CHEATS",
+		tabMove = "MOVE / TP",
+		tabSettings = "SETTINGS",
+		pingPlayers = "Ping: %d ms | Players: %d/%d%s",
+		onePlayer = " [1 PLAYER]",
+		zeroSlots = " [0/9]",
+		refresh = "REFRESH",
+		zeroNine = "FIND 0/9",
+		tpPlayer = "TP PLAYER",
+		escape = "ESCAPE!",
+		statusReady = "Status: all features OFF (anti-lag)",
+		cheatInfo = "Key E: menu | All modules start OFF",
+		autoGuiTitle = "AUTO-GUI ON REJOIN",
+		autoGuiDesc = "GUI opens automatically after rejoining",
+		autoPickupTitle = "AUTO-PICKUP (Auto Egg/Loot)",
+		autoPickupDesc = "Triggers nearby ProximityPrompts with low FPS impact",
+		aimbotTitle = "AIMBOT",
+		aimbotDesc = "Smoothly aims camera toward nearest player",
+		espTitle = "ESP (Highlight + Tag)",
+		espDesc = "Shows players through walls with HP and distance",
+		antiKbTitle = "ANTI-KNOCKBACK",
+		antiKbDesc = "Removes knockback and external velocity impulses",
+		antiKillTitle = "ANTI-KILL",
+		antiKillDesc = "Protects against death, low HP, and ragdoll",
+		antiBossTitle = "ANTI-BOSS (Egg Thief Safe)",
+		antiBossDesc = "Prevents bosses from hitting while stealing eggs",
+		flyTitle = "FLY",
+		flyDesc = "Camera-relative flight (WASD / mobile stick)",
+		noclipTitle = "NOCLIP",
+		noclipDesc = "Walk through walls and map obstacles",
+		speedJumpTitle = "SPEED + JUMP BOOST",
+		speedJumpDesc = "Increases movement speed and jump power",
+		flySpeedLabel = "Fly Speed: %d",
+		footer = "E — menu • All cheats start OFF by default",
+		on = "ON",
+		off = "OFF",
+		langCardTitle = "GUI LANGUAGE / МОВА",
+		langCardDesc = "Switch interface language between Ukrainian and English",
+		themeCardTitle = "GUI COLOR / КОЛІР",
+		themeCardDesc = "Choose accent color for header, tabs, and borders",
+		resetCardTitle = "TURN OFF ALL CHEATS",
+		resetCardDesc = "Immediately disables every active cheat to boost FPS",
+		resetBtn = "ALL OFF",
+		saverLine1 = "Saver %s (%s) • %s",
+		saverLine2 = "Ping: %d ms | Players: %d/%d",
+		mapObj = "Map object",
+		autoCoord = "Auto coord",
+		freeZone = "0 others (free)",
+		nearOthers = "Nearby: %d",
+		tpFree = "TP (0/9)",
+		tpBtn = "TP",
+		hopLine1 = "Other server • Hop to a new server",
+		hopLine2 = "Current players: %d/%d",
+		hopBtn = "HOP",
+		saversLoaded = "Status: savers 1-7 + 100 ready (on map: %d)",
+		charNotReady = "Status: character is not ready",
+		tpSaverDone = "Status: TP to Saver %s",
+		noOtherPlayers = "Status: no other players found",
+		tpToPlayer = "Status: TP to %s",
+		hoppingServer = "Status: hopping to another server...",
+		allOffDone = "Status: all cheats turned OFF"
+	}
+}
+
+local currentLang = (savedConfig.lang == "en") and "en" or "uk"
+local currentThemeKey = themes[savedConfig.theme] and savedConfig.theme or "blue"
+
+local function tr(key)
+	local dict = i18n[currentLang] or i18n.uk
+	return dict[key] or i18n.uk[key] or key
+end
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "SaverServersGui"
@@ -90,7 +277,7 @@ reopenBtn.Position = UDim2.new(0, 14, 0.5, -18)
 reopenBtn.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
 reopenBtn.BackgroundTransparency = 0.05
 reopenBtn.BorderSizePixel = 0
-reopenBtn.Text = "ВІДКРИТИ МЕНЮ [E]"
+reopenBtn.Text = tr("reopen")
 reopenBtn.TextColor3 = Color3.fromRGB(245, 248, 255)
 reopenBtn.TextSize = 11
 reopenBtn.Font = Enum.Font.GothamBold
@@ -108,8 +295,8 @@ safeSetParent(reopenStroke, reopenBtn)
 
 local mainFrame = Instance.new("Frame")
 mainFrame.Name = "MainFrame"
-mainFrame.Size = UDim2.new(0, 344, 0, 560)
-mainFrame.Position = UDim2.new(0.5, -172, 0.5, -280)
+mainFrame.Size = UDim2.new(0, 356, 0, 560)
+mainFrame.Position = UDim2.new(0.5, -178, 0.5, -280)
 mainFrame.BackgroundColor3 = Color3.fromRGB(16, 19, 26)
 mainFrame.BackgroundTransparency = 0.04
 mainFrame.BorderSizePixel = 0
@@ -157,9 +344,9 @@ local titleLabel = Instance.new("TextLabel")
 titleLabel.Size = UDim2.new(1, -92, 1, 0)
 titleLabel.Position = UDim2.new(0, 14, 0, 0)
 titleLabel.BackgroundTransparency = 1
-titleLabel.Text = "NEXUS SAVER & CHEAT GUI [E]"
+titleLabel.Text = tr("title")
 titleLabel.TextColor3 = Color3.fromRGB(242, 246, 255)
-titleLabel.TextSize = 13
+titleLabel.TextSize = 12
 titleLabel.Font = Enum.Font.GothamBlack
 titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 safeSetParent(titleLabel, topBar)
@@ -207,15 +394,15 @@ local tabsCorner = Instance.new("UICorner")
 tabsCorner.CornerRadius = UDim.new(0, 10)
 safeSetParent(tabsCorner, tabsBar)
 
-local function makeTabBtn(textStr, xScale, xOffset, wScale, wOffset)
+local function makeTabBtn(xScale, xOffset, wScale, wOffset)
 	local b = Instance.new("TextButton")
 	b.Size = UDim2.new(wScale, wOffset, 1, -6)
 	b.Position = UDim2.new(xScale, xOffset, 0, 3)
 	b.BackgroundColor3 = Color3.fromRGB(32, 37, 49)
 	b.BorderSizePixel = 0
-	b.Text = textStr
+	b.Text = ""
 	b.TextColor3 = Color3.fromRGB(195, 206, 230)
-	b.TextSize = 10
+	b.TextSize = 9
 	b.Font = Enum.Font.GothamBold
 	safeSetParent(b, tabsBar)
 
@@ -225,9 +412,10 @@ local function makeTabBtn(textStr, xScale, xOffset, wScale, wOffset)
 	return b
 end
 
-local saversTabBtn = makeTabBtn("СЕЙВЕРИ", 0, 3, 0.34, -4)
-local cheatsTabBtn = makeTabBtn("ЧИТИ", 0.34, 1, 0.32, -2)
-local moveTabBtn = makeTabBtn("РУХ / ТП", 0.66, 1, 0.34, -4)
+local saversTabBtn = makeTabBtn(0, 3, 0.25, -3)
+local cheatsTabBtn = makeTabBtn(0.25, 1, 0.23, -2)
+local moveTabBtn = makeTabBtn(0.48, 1, 0.26, -2)
+local settingsTabBtn = makeTabBtn(0.74, 1, 0.26, -3)
 
 local saversPage = Instance.new("Frame")
 saversPage.Name = "SaversPage"
@@ -255,25 +443,47 @@ movePage.ClipsDescendants = true
 movePage.Visible = false
 safeSetParent(movePage, mainFrame)
 
-local function selectTab(activeName)
-	saversPage.Visible = (activeName == "savers")
-	cheatsPage.Visible = (activeName == "cheats")
-	movePage.Visible = (activeName == "move")
+local settingsPage = Instance.new("Frame")
+settingsPage.Name = "SettingsPage"
+settingsPage.Size = UDim2.new(1, -20, 1, -118)
+settingsPage.Position = UDim2.new(0, 10, 0, 90)
+settingsPage.BackgroundTransparency = 1
+settingsPage.ClipsDescendants = true
+settingsPage.Visible = false
+safeSetParent(settingsPage, mainFrame)
 
-	saversTabBtn.BackgroundColor3 = (activeName == "savers") and Color3.fromRGB(56, 108, 228) or Color3.fromRGB(32, 37, 49)
-	saversTabBtn.TextColor3 = (activeName == "savers") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 206, 230)
+local activeTabName = "savers"
 
-	cheatsTabBtn.BackgroundColor3 = (activeName == "cheats") and Color3.fromRGB(185, 58, 82) or Color3.fromRGB(32, 37, 49)
-	cheatsTabBtn.TextColor3 = (activeName == "cheats") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 206, 230)
+local function refreshTabsVisual()
+	local th = themes[currentThemeKey] or themes.blue
+	saversPage.Visible = (activeTabName == "savers")
+	cheatsPage.Visible = (activeTabName == "cheats")
+	movePage.Visible = (activeTabName == "move")
+	settingsPage.Visible = (activeTabName == "settings")
 
-	moveTabBtn.BackgroundColor3 = (activeName == "move") and Color3.fromRGB(45, 148, 102) or Color3.fromRGB(32, 37, 49)
-	moveTabBtn.TextColor3 = (activeName == "move") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 206, 230)
+	local allTabs = {
+		{ btn = saversTabBtn, key = "savers" },
+		{ btn = cheatsTabBtn, key = "cheats" },
+		{ btn = moveTabBtn, key = "move" },
+		{ btn = settingsTabBtn, key = "settings" }
+	}
+
+	for _, item in ipairs(allTabs) do
+		local isSel = (item.key == activeTabName)
+		item.btn.BackgroundColor3 = isSel and th.activeTab or Color3.fromRGB(32, 37, 49)
+		item.btn.TextColor3 = isSel and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 206, 230)
+	end
 end
 
-selectTab("savers")
+local function selectTab(activeName)
+	activeTabName = activeName
+	refreshTabsVisual()
+end
+
 saversTabBtn.MouseButton1Click:Connect(function() selectTab("savers") end)
 cheatsTabBtn.MouseButton1Click:Connect(function() selectTab("cheats") end)
 moveTabBtn.MouseButton1Click:Connect(function() selectTab("move") end)
+settingsTabBtn.MouseButton1Click:Connect(function() selectTab("settings") end)
 
 local statsCard = Instance.new("Frame")
 statsCard.Size = UDim2.new(1, 0, 0, 56)
@@ -294,7 +504,7 @@ local pingPlayersLabel = Instance.new("TextLabel")
 pingPlayersLabel.Size = UDim2.new(1, -14, 0, 22)
 pingPlayersLabel.Position = UDim2.new(0, 8, 0, 5)
 pingPlayersLabel.BackgroundTransparency = 1
-pingPlayersLabel.Text = "Пінг: -- ms | Гравців: 0/9"
+pingPlayersLabel.Text = ""
 pingPlayersLabel.TextColor3 = Color3.fromRGB(115, 232, 168)
 pingPlayersLabel.TextSize = 12
 pingPlayersLabel.Font = Enum.Font.GothamBold
@@ -319,13 +529,13 @@ actionBar.Position = UDim2.new(0, 0, 0, 62)
 actionBar.BackgroundTransparency = 1
 safeSetParent(actionBar, saversPage)
 
-local function makeQuickBtn(parentObj, txt, color3, xScale, wScale)
+local function makeQuickBtn(parentObj, color3, xScale, wScale)
 	local b = Instance.new("TextButton")
 	b.Size = UDim2.new(wScale, -4, 1, 0)
 	b.Position = UDim2.new(xScale, 2, 0, 0)
 	b.BackgroundColor3 = color3
 	b.BorderSizePixel = 0
-	b.Text = txt
+	b.Text = ""
 	b.TextColor3 = Color3.fromRGB(255, 255, 255)
 	b.TextSize = 9
 	b.Font = Enum.Font.GothamBold
@@ -337,16 +547,16 @@ local function makeQuickBtn(parentObj, txt, color3, xScale, wScale)
 	return b
 end
 
-local refreshBtn = makeQuickBtn(actionBar, "ОНОВИТИ", Color3.fromRGB(42, 134, 92), 0, 0.25)
-local zeroNineBtn = makeQuickBtn(actionBar, "ДЕ 0/9", Color3.fromRGB(52, 122, 210), 0.25, 0.25)
-local tpPlayerBtn = makeQuickBtn(actionBar, "ТП ГРАВЕЦЬ", Color3.fromRGB(168, 112, 36), 0.50, 0.25)
-local escapeBtn = makeQuickBtn(actionBar, "ВТЕЧА!", Color3.fromRGB(182, 48, 72), 0.75, 0.25)
+local refreshBtn = makeQuickBtn(actionBar, Color3.fromRGB(42, 134, 92), 0, 0.25)
+local zeroNineBtn = makeQuickBtn(actionBar, Color3.fromRGB(52, 122, 210), 0.25, 0.25)
+local tpPlayerBtn = makeQuickBtn(actionBar, Color3.fromRGB(168, 112, 36), 0.50, 0.25)
+local escapeBtn = makeQuickBtn(actionBar, Color3.fromRGB(182, 48, 72), 0.75, 0.25)
 
 local statusLabel = Instance.new("TextLabel")
 statusLabel.Size = UDim2.new(1, 0, 0, 18)
 statusLabel.Position = UDim2.new(0, 0, 0, 98)
 statusLabel.BackgroundTransparency = 1
-statusLabel.Text = "Статус: усі сейвери 1-7 + 100 готові"
+statusLabel.Text = ""
 statusLabel.TextColor3 = Color3.fromRGB(228, 192, 114)
 statusLabel.TextSize = 11
 statusLabel.Font = Enum.Font.GothamSemibold
@@ -383,7 +593,7 @@ local cheatStatusLabel = Instance.new("TextLabel")
 cheatStatusLabel.Size = UDim2.new(1, 0, 0, 20)
 cheatStatusLabel.Position = UDim2.new(0, 0, 0, 0)
 cheatStatusLabel.BackgroundTransparency = 1
-cheatStatusLabel.Text = "Клавіша E: меню | Активні модулі захисту та бою"
+cheatStatusLabel.Text = ""
 cheatStatusLabel.TextColor3 = Color3.fromRGB(228, 192, 114)
 cheatStatusLabel.TextSize = 10
 cheatStatusLabel.Font = Enum.Font.GothamBold
@@ -416,7 +626,20 @@ local moveLayout = Instance.new("UIListLayout")
 moveLayout.Padding = UDim.new(0, 6)
 safeSetParent(moveLayout, moveScroll)
 
-local function createToggleCard(parentFrame, titleText, descText)
+local settingsScroll = Instance.new("ScrollingFrame")
+settingsScroll.Size = UDim2.new(1, 0, 1, 0)
+settingsScroll.Position = UDim2.new(0, 0, 0, 0)
+settingsScroll.BackgroundTransparency = 1
+settingsScroll.BorderSizePixel = 0
+settingsScroll.ScrollBarThickness = 4
+settingsScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+safeSetParent(settingsScroll, settingsPage)
+
+local settingsLayout = Instance.new("UIListLayout")
+settingsLayout.Padding = UDim.new(0, 8)
+safeSetParent(settingsLayout, settingsScroll)
+
+local function createToggleCard(parentFrame)
 	local card = Instance.new("Frame")
 	card.Size = UDim2.new(1, -6, 0, 62)
 	card.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
@@ -436,7 +659,7 @@ local function createToggleCard(parentFrame, titleText, descText)
 	title.Size = UDim2.new(0.66, -8, 0, 22)
 	title.Position = UDim2.new(0, 10, 0, 6)
 	title.BackgroundTransparency = 1
-	title.Text = titleText
+	title.Text = ""
 	title.TextColor3 = Color3.fromRGB(242, 246, 255)
 	title.TextSize = 12
 	title.Font = Enum.Font.GothamBold
@@ -447,7 +670,7 @@ local function createToggleCard(parentFrame, titleText, descText)
 	desc.Size = UDim2.new(0.66, -8, 0, 26)
 	desc.Position = UDim2.new(0, 10, 0, 28)
 	desc.BackgroundTransparency = 1
-	desc.Text = descText
+	desc.Text = ""
 	desc.TextColor3 = Color3.fromRGB(168, 182, 210)
 	desc.TextSize = 10
 	desc.Font = Enum.Font.Gotham
@@ -460,7 +683,7 @@ local function createToggleCard(parentFrame, titleText, descText)
 	btn.Position = UDim2.new(0.69, 0, 0.5, -17)
 	btn.BackgroundColor3 = Color3.fromRGB(52, 59, 75)
 	btn.BorderSizePixel = 0
-	btn.Text = "ВИМК"
+	btn.Text = ""
 	btn.TextColor3 = Color3.fromRGB(238, 243, 255)
 	btn.TextSize = 11
 	btn.Font = Enum.Font.GothamBold
@@ -470,20 +693,20 @@ local function createToggleCard(parentFrame, titleText, descText)
 	btnCorner.CornerRadius = UDim.new(0, 8)
 	safeSetParent(btnCorner, btn)
 
-	return btn
+	return btn, title, desc
 end
 
-local autoGuiBtn = createToggleCard(cheatsScroll, "АВТО-ГУІ ПРИ ПЕРЕЗАХОДІ", "ГУІ автоматично з'являється після перезаходу")
-local autoPickupBtn = createToggleCard(cheatsScroll, "АВТО-ПІДБІР (Auto Egg/Loot)", "Активує ближні ProximityPrompt та збір яєць")
-local aimbotBtn = createToggleCard(cheatsScroll, "АЇМБОТ (Aimbot)", "Наводить камеру на найближчого гравця")
-local espBtn = createToggleCard(cheatsScroll, "ЕСП (ESP Box + Нік)", "Підсвітка гравців крізь стіни та дистанція")
-local antiKbBtn = createToggleCard(cheatsScroll, "АНТИ-ВІДКИД (No Knockback)", "Прибирає відкидання та сторонні імпульси")
-local antiKillBtn = createToggleCard(cheatsScroll, "АНТИ-ВБИВСТВО (Anti-Kill)", "Захист від смерті, HP та падіння/Ragdoll")
-local antiBossBtn = createToggleCard(cheatsScroll, "АНТИ-БОСИ (Egg Thief Safe)", "Боси не чіпають при крадіжці яєць і втечі")
+local autoGuiBtn, autoGuiTitle, autoGuiDesc = createToggleCard(cheatsScroll)
+local autoPickupBtn, autoPickupTitle, autoPickupDesc = createToggleCard(cheatsScroll)
+local aimbotBtn, aimbotTitle, aimbotDesc = createToggleCard(cheatsScroll)
+local espBtn, espTitle, espDesc = createToggleCard(cheatsScroll)
+local antiKbBtn, antiKbTitle, antiKbDesc = createToggleCard(cheatsScroll)
+local antiKillBtn, antiKillTitle, antiKillDesc = createToggleCard(cheatsScroll)
+local antiBossBtn, antiBossTitle, antiBossDesc = createToggleCard(cheatsScroll)
 
-local flyBtn = createToggleCard(moveScroll, "ФЛАЙ (Fly)", "Політ за камерою (WASD / джойстик)")
-local noclipBtn = createToggleCard(moveScroll, "НОУКЛІП (Noclip)", "Проходження крізь стіни та перешкоди")
-local speedJumpBtn = createToggleCard(moveScroll, "ШВИДКИЙ БІГ + СТРИБОК", "Підвищує швидкість пересування і висоту стрибка")
+local flyBtn, flyTitle, flyDesc = createToggleCard(moveScroll)
+local noclipBtn, noclipTitle, noclipDesc = createToggleCard(moveScroll)
+local speedJumpBtn, speedJumpTitle, speedJumpDesc = createToggleCard(moveScroll)
 
 local speedBox = Instance.new("Frame")
 speedBox.Size = UDim2.new(1, -6, 0, 50)
@@ -499,7 +722,7 @@ local flySpeedLabel = Instance.new("TextLabel")
 flySpeedLabel.Size = UDim2.new(0.54, -8, 1, 0)
 flySpeedLabel.Position = UDim2.new(0, 10, 0, 0)
 flySpeedLabel.BackgroundTransparency = 1
-flySpeedLabel.Text = "Швидкість Fly: " .. tostring(savedConfig.flySpeed)
+flySpeedLabel.Text = ""
 flySpeedLabel.TextColor3 = Color3.fromRGB(226, 236, 255)
 flySpeedLabel.TextSize = 12
 flySpeedLabel.Font = Enum.Font.GothamBold
@@ -536,6 +759,128 @@ local suCorner = Instance.new("UICorner")
 suCorner.CornerRadius = UDim.new(0, 7)
 safeSetParent(suCorner, speedUpBtn)
 
+local langCard = Instance.new("Frame")
+langCard.Size = UDim2.new(1, -6, 0, 84)
+langCard.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
+langCard.BorderSizePixel = 0
+safeSetParent(langCard, settingsScroll)
+
+local langCorner = Instance.new("UICorner")
+langCorner.CornerRadius = UDim.new(0, 10)
+safeSetParent(langCorner, langCard)
+
+local langTitle = Instance.new("TextLabel")
+langTitle.Size = UDim2.new(1, -20, 0, 20)
+langTitle.Position = UDim2.new(0, 10, 0, 6)
+langTitle.BackgroundTransparency = 1
+langTitle.Text = ""
+langTitle.TextColor3 = Color3.fromRGB(242, 246, 255)
+langTitle.TextSize = 12
+langTitle.Font = Enum.Font.GothamBold
+langTitle.TextXAlignment = Enum.TextXAlignment.Left
+safeSetParent(langTitle, langCard)
+
+local langDesc = Instance.new("TextLabel")
+langDesc.Size = UDim2.new(1, -20, 0, 18)
+langDesc.Position = UDim2.new(0, 10, 0, 26)
+langDesc.BackgroundTransparency = 1
+langDesc.Text = ""
+langDesc.TextColor3 = Color3.fromRGB(168, 182, 210)
+langDesc.TextSize = 10
+langDesc.Font = Enum.Font.Gotham
+langDesc.TextXAlignment = Enum.TextXAlignment.Left
+langDesc.TextTruncate = Enum.TextTruncate.AtEnd
+safeSetParent(langDesc, langCard)
+
+local ukLangBtn = Instance.new("TextButton")
+ukLangBtn.Size = UDim2.new(0.47, -4, 0, 28)
+ukLangBtn.Position = UDim2.new(0.02, 0, 0, 48)
+ukLangBtn.BackgroundColor3 = Color3.fromRGB(56, 108, 228)
+ukLangBtn.BorderSizePixel = 0
+ukLangBtn.Text = "УКРАЇНСЬКА (UKR)"
+ukLangBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ukLangBtn.TextSize = 10
+ukLangBtn.Font = Enum.Font.GothamBold
+safeSetParent(ukLangBtn, langCard)
+
+local ukCorner = Instance.new("UICorner")
+ukCorner.CornerRadius = UDim.new(0, 7)
+safeSetParent(ukCorner, ukLangBtn)
+
+local enLangBtn = Instance.new("TextButton")
+enLangBtn.Size = UDim2.new(0.47, -4, 0, 28)
+enLangBtn.Position = UDim2.new(0.51, 0, 0, 48)
+enLangBtn.BackgroundColor3 = Color3.fromRGB(48, 54, 70)
+enLangBtn.BorderSizePixel = 0
+enLangBtn.Text = "ENGLISH (ENG)"
+enLangBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+enLangBtn.TextSize = 10
+enLangBtn.Font = Enum.Font.GothamBold
+safeSetParent(enLangBtn, langCard)
+
+local enCorner = Instance.new("UICorner")
+enCorner.CornerRadius = UDim.new(0, 7)
+safeSetParent(enCorner, enLangBtn)
+
+local themeCard = Instance.new("Frame")
+themeCard.Size = UDim2.new(1, -6, 0, 116)
+themeCard.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
+themeCard.BorderSizePixel = 0
+safeSetParent(themeCard, settingsScroll)
+
+local themeCorner = Instance.new("UICorner")
+themeCorner.CornerRadius = UDim.new(0, 10)
+safeSetParent(themeCorner, themeCard)
+
+local themeTitle = Instance.new("TextLabel")
+themeTitle.Size = UDim2.new(1, -20, 0, 20)
+themeTitle.Position = UDim2.new(0, 10, 0, 6)
+themeTitle.BackgroundTransparency = 1
+themeTitle.Text = ""
+themeTitle.TextColor3 = Color3.fromRGB(242, 246, 255)
+themeTitle.TextSize = 12
+themeTitle.Font = Enum.Font.GothamBold
+themeTitle.TextXAlignment = Enum.TextXAlignment.Left
+safeSetParent(themeTitle, themeCard)
+
+local themeDesc = Instance.new("TextLabel")
+themeDesc.Size = UDim2.new(1, -20, 0, 18)
+themeDesc.Position = UDim2.new(0, 10, 0, 26)
+themeDesc.BackgroundTransparency = 1
+themeDesc.Text = ""
+themeDesc.TextColor3 = Color3.fromRGB(168, 182, 210)
+themeDesc.TextSize = 10
+themeDesc.Font = Enum.Font.Gotham
+themeDesc.TextXAlignment = Enum.TextXAlignment.Left
+themeDesc.TextTruncate = Enum.TextTruncate.AtEnd
+safeSetParent(themeDesc, themeCard)
+
+local function makeThemeSwatchBtn(xScale, yPos, colorVal)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(0.47, -4, 0, 28)
+	b.Position = UDim2.new(xScale, 0, 0, yPos)
+	b.BackgroundColor3 = colorVal
+	b.BorderSizePixel = 0
+	b.Text = ""
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.TextSize = 10
+	b.Font = Enum.Font.GothamBold
+	safeSetParent(b, themeCard)
+
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 7)
+	safeSetParent(c, b)
+	return b
+end
+
+local blueThemeBtn = makeThemeSwatchBtn(0.02, 48, Color3.fromRGB(56, 108, 228))
+local redThemeBtn = makeThemeSwatchBtn(0.51, 48, Color3.fromRGB(185, 58, 82))
+local emeraldThemeBtn = makeThemeSwatchBtn(0.02, 81, Color3.fromRGB(40, 148, 102))
+local purpleThemeBtn = makeThemeSwatchBtn(0.51, 81, Color3.fromRGB(124, 72, 206))
+
+local resetCard, resetTitle, resetDesc = createToggleCard(settingsScroll)
+resetCard.Size = UDim2.new(1, -6, 0, 62)
+
 local footerBar = Instance.new("Frame")
 footerBar.Size = UDim2.new(1, -20, 0, 22)
 footerBar.Position = UDim2.new(0, 10, 1, -26)
@@ -545,7 +890,7 @@ safeSetParent(footerBar, mainFrame)
 local footerLabel = Instance.new("TextLabel")
 footerLabel.Size = UDim2.new(1, 0, 1, 0)
 footerLabel.BackgroundTransparency = 1
-footerLabel.Text = "E — меню • Перетягуй за шапку • Автозбереження стану"
+footerLabel.Text = ""
 footerLabel.TextColor3 = Color3.fromRGB(132, 148, 180)
 footerLabel.TextSize = 10
 footerLabel.Font = Enum.Font.GothamMedium
@@ -555,24 +900,25 @@ safeSetParent(footerLabel, footerBar)
 task.wait()
 cheatsScroll.CanvasSize = UDim2.new(0, 0, 0, cheatsLayout.AbsoluteContentSize.Y + 10)
 moveScroll.CanvasSize = UDim2.new(0, 0, 0, moveLayout.AbsoluteContentSize.Y + 10)
+settingsScroll.CanvasSize = UDim2.new(0, 0, 0, settingsLayout.AbsoluteContentSize.Y + 10)
 
-local autoShowGuiEnabled = savedConfig.autoShowGui ~= false
-local autoPickupEnabled = savedConfig.autoPickup == true
-local speedJumpEnabled = savedConfig.speedJump == true
-local noclipEnabled = savedConfig.noclip == true
-local aimbotEnabled = savedConfig.aimbot == true
-local espEnabled = savedConfig.esp == true
-local flyEnabled = savedConfig.fly == true
-local antiKbEnabled = savedConfig.antiKb == true
-local antiKillEnabled = savedConfig.antiKill == true
-local antiBossEnabled = savedConfig.antiBoss == true
+local autoShowGuiEnabled = false
+local autoPickupEnabled = false
+local speedJumpEnabled = false
+local noclipEnabled = false
+local aimbotEnabled = false
+local espEnabled = false
+local flyEnabled = false
+local antiKbEnabled = false
+local antiKillEnabled = false
+local antiBossEnabled = false
 local flySpeed = tonumber(savedConfig.flySpeed) or 60
 local customWalkSpeed = tonumber(savedConfig.walkSpeed) or 32
 local customJumpPower = tonumber(savedConfig.jumpPower) or 75
 
 local function syncStateToTeleport()
 	local statePayload = {
-		autoShowGui = autoShowGuiEnabled,
+		autoShowGui = false,
 		autoPickup = autoPickupEnabled,
 		speedJump = speedJumpEnabled,
 		noclip = noclipEnabled,
@@ -584,7 +930,9 @@ local function syncStateToTeleport()
 		antiBoss = antiBossEnabled,
 		flySpeed = flySpeed,
 		walkSpeed = customWalkSpeed,
-		jumpPower = customJumpPower
+		jumpPower = customJumpPower,
+		lang = currentLang,
+		theme = currentThemeKey
 	}
 	savedConfig = statePayload
 
@@ -605,26 +953,120 @@ end
 local function setToggleVisual(btn, state)
 	if state then
 		btn.BackgroundColor3 = Color3.fromRGB(45, 152, 98)
-		btn.Text = "УВІМК"
+		btn.Text = tr("on")
 	else
 		btn.BackgroundColor3 = Color3.fromRGB(52, 59, 75)
-		btn.Text = "ВИМК"
+		btn.Text = tr("off")
 	end
+end
+
+local function refreshAllTextsAndTheme()
+	local th = themes[currentThemeKey] or themes.blue
+	accentLine.BackgroundColor3 = th.accent
+	mainStroke.Color = th.stroke
+	reopenStroke.Color = th.accent
+
+	titleLabel.Text = tr("title")
+	reopenBtn.Text = tr("reopen")
+	saversTabBtn.Text = tr("tabSavers")
+	cheatsTabBtn.Text = tr("tabCheats")
+	moveTabBtn.Text = tr("tabMove")
+	settingsTabBtn.Text = tr("tabSettings")
+
+	refreshBtn.Text = tr("refresh")
+	zeroNineBtn.Text = tr("zeroNine")
+	tpPlayerBtn.Text = tr("tpPlayer")
+	escapeBtn.Text = tr("escape")
+	cheatStatusLabel.Text = tr("cheatInfo")
+	footerLabel.Text = tr("footer")
+
+	autoGuiTitle.Text = tr("autoGuiTitle")
+	autoGuiDesc.Text = tr("autoGuiDesc")
+	autoPickupTitle.Text = tr("autoPickupTitle")
+	autoPickupDesc.Text = tr("autoPickupDesc")
+	aimbotTitle.Text = tr("aimbotTitle")
+	aimbotDesc.Text = tr("aimbotDesc")
+	espTitle.Text = tr("espTitle")
+	espDesc.Text = tr("espDesc")
+	antiKbTitle.Text = tr("antiKbTitle")
+	antiKbDesc.Text = tr("antiKbDesc")
+	antiKillTitle.Text = tr("antiKillTitle")
+	antiKillDesc.Text = tr("antiKillDesc")
+	antiBossTitle.Text = tr("antiBossTitle")
+	antiBossDesc.Text = tr("antiBossDesc")
+
+	flyTitle.Text = tr("flyTitle")
+	flyDesc.Text = tr("flyDesc")
+	noclipTitle.Text = tr("noclipTitle")
+	noclipDesc.Text = tr("noclipDesc")
+	speedJumpTitle.Text = tr("speedJumpTitle")
+	speedJumpDesc.Text = tr("speedJumpDesc")
+	flySpeedLabel.Text = string.format(tr("flySpeedLabel"), flySpeed)
+
+	langTitle.Text = tr("langCardTitle")
+	langDesc.Text = tr("langCardDesc")
+	themeTitle.Text = tr("themeCardTitle")
+	themeDesc.Text = tr("themeCardDesc")
+	resetTitle.Text = tr("resetCardTitle")
+	resetDesc.Text = tr("resetCardDesc")
+	resetBtn.Text = tr("resetBtn")
+	resetBtn.BackgroundColor3 = Color3.fromRGB(178, 48, 64)
+
+	blueThemeBtn.Text = (currentLang == "en") and themes.blue.nameEn or themes.blue.nameUk
+	redThemeBtn.Text = (currentLang == "en") and themes.red.nameEn or themes.red.nameUk
+	emeraldThemeBtn.Text = (currentLang == "en") and themes.emerald.nameEn or themes.emerald.nameUk
+	purpleThemeBtn.Text = (currentLang == "en") and themes.purple.nameEn or themes.purple.nameUk
+
+	ukLangBtn.BackgroundColor3 = (currentLang == "uk") and th.activeTab or Color3.fromRGB(48, 54, 70)
+	enLangBtn.BackgroundColor3 = (currentLang == "en") and th.activeTab or Color3.fromRGB(48, 54, 70)
+
+	setToggleVisual(autoGuiBtn, autoShowGuiEnabled)
+	setToggleVisual(autoPickupBtn, autoPickupEnabled)
+	setToggleVisual(aimbotBtn, aimbotEnabled)
+	setToggleVisual(espBtn, espEnabled)
+	setToggleVisual(antiKbBtn, antiKbEnabled)
+	setToggleVisual(antiKillBtn, antiKillEnabled)
+	setToggleVisual(antiBossBtn, antiBossEnabled)
+	setToggleVisual(flyBtn, flyEnabled)
+	setToggleVisual(noclipBtn, noclipEnabled)
+	setToggleVisual(speedJumpBtn, speedJumpEnabled)
+
+	refreshTabsVisual()
 end
 
 speedDownBtn.MouseButton1Click:Connect(function()
 	flySpeed = math.max(15, flySpeed - 15)
 	customWalkSpeed = math.max(16, customWalkSpeed - 6)
-	flySpeedLabel.Text = "Швидкість Fly: " .. tostring(flySpeed)
+	flySpeedLabel.Text = string.format(tr("flySpeedLabel"), flySpeed)
 	syncStateToTeleport()
 end)
 
 speedUpBtn.MouseButton1Click:Connect(function()
 	flySpeed = math.min(300, flySpeed + 15)
 	customWalkSpeed = math.min(120, customWalkSpeed + 8)
-	flySpeedLabel.Text = "Швидкість Fly: " .. tostring(flySpeed)
+	flySpeedLabel.Text = string.format(tr("flySpeedLabel"), flySpeed)
 	syncStateToTeleport()
 end)
+
+local cachedBossParts = {}
+local cachedPrompts = {}
+local cachedCharParts = {}
+
+local function rebuildCharacterPartsCache(char)
+	cachedCharParts = {}
+	if not char then
+		return
+	end
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("BasePart") then
+			table.insert(cachedCharParts, child)
+		end
+	end
+end
+
+if player.Character then
+	rebuildCharacterPartsCache(player.Character)
+end
 
 local function isBossRelatedName(nameStr)
 	local lower = string.lower(nameStr or "")
@@ -640,45 +1082,71 @@ local function isBossRelatedName(nameStr)
 	return false
 end
 
-local function neutralizeNearbyBossParts(rootPos)
-	if not rootPos then
-		return
-	end
-	for _, desc in ipairs(workspace:GetDescendants()) do
-		if desc:IsA("BasePart") and player.Character and not desc:IsDescendantOf(player.Character) then
-			local parentModel = desc:FindFirstAncestorOfClass("Model")
-			local isBossModel = false
-			if parentModel and parentModel ~= workspace then
-				local hasHum = parentModel:FindFirstChildOfClass("Humanoid") ~= nil
-				if hasHum or isBossRelatedName(parentModel.Name) then
-					isBossModel = true
+local function refreshWorldCaches()
+	if antiBossEnabled then
+		local newBossList = {}
+		local myChar = player.Character
+		for _, desc in ipairs(workspace:GetDescendants()) do
+			if desc:IsA("BasePart") and (not myChar or not desc:IsDescendantOf(myChar)) then
+				local parentModel = desc:FindFirstAncestorOfClass("Model")
+				local isBossModel = false
+				if parentModel and parentModel ~= workspace then
+					if parentModel:FindFirstChildOfClass("Humanoid") ~= nil or isBossRelatedName(parentModel.Name) then
+						isBossModel = true
+					end
+				end
+				if isBossModel or isBossRelatedName(desc.Name) then
+					table.insert(newBossList, desc)
 				end
 			end
-			if (isBossModel or isBossRelatedName(desc.Name)) and (desc.Position - rootPos).Magnitude <= 45 then
-				pcall(function()
-					desc.CanTouch = false
-				end)
+		end
+		cachedBossParts = newBossList
+	else
+		cachedBossParts = {}
+	end
+
+	if autoPickupEnabled then
+		local newPromptList = {}
+		for _, desc in ipairs(workspace:GetDescendants()) do
+			if desc:IsA("ProximityPrompt") then
+				table.insert(newPromptList, desc)
+			end
+		end
+		cachedPrompts = newPromptList
+	else
+		cachedPrompts = {}
+	end
+end
+
+local function neutralizeNearbyBossParts(rootPos)
+	if not rootPos or #cachedBossParts == 0 then
+		return
+	end
+	for _, part in ipairs(cachedBossParts) do
+		if part and part.Parent and part.CanTouch then
+			if (part.Position - rootPos).Magnitude <= 45 then
+				part.CanTouch = false
 			end
 		end
 	end
 end
 
 local function triggerNearbyPrompts(rootPos)
-	if not rootPos then
+	if not rootPos or #cachedPrompts == 0 then
 		return
 	end
-	for _, desc in ipairs(workspace:GetDescendants()) do
-		if desc:IsA("ProximityPrompt") and desc.Enabled then
-			local parentObj = desc.Parent
+	for _, prompt in ipairs(cachedPrompts) do
+		if prompt and prompt.Parent and prompt.Enabled then
+			local parentObj = prompt.Parent
 			local pos = nil
-			if parentObj and parentObj:IsA("BasePart") then
+			if parentObj:IsA("BasePart") then
 				pos = parentObj.Position
-			elseif parentObj and parentObj:IsA("Model") and parentObj.PrimaryPart then
+			elseif parentObj:IsA("Model") and parentObj.PrimaryPart then
 				pos = parentObj.PrimaryPart.Position
 			end
-			if pos and (pos - rootPos).Magnitude <= (desc.MaxActivationDistance + 8) then
+			if pos and (pos - rootPos).Magnitude <= (prompt.MaxActivationDistance + 8) then
 				pcall(function()
-					fireproximityprompt(desc)
+					fireproximityprompt(prompt)
 				end)
 			end
 		end
@@ -829,6 +1297,44 @@ local function startFly()
 	safeSetParent(flyBg, root)
 end
 
+local function disableAllCheats()
+	autoShowGuiEnabled = false
+	autoPickupEnabled = false
+	speedJumpEnabled = false
+	noclipEnabled = false
+	aimbotEnabled = false
+	espEnabled = false
+	flyEnabled = false
+	antiKbEnabled = false
+	antiKillEnabled = false
+	antiBossEnabled = false
+
+	clearAllEsp()
+	stopFly()
+	cachedBossParts = {}
+	cachedPrompts = {}
+
+	for _, part in ipairs(cachedCharParts) do
+		if part and part.Parent then
+			part.CanCollide = true
+		end
+	end
+
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		hum.WalkSpeed = 16
+		hum.JumpPower = 50
+		hum:SetStateEnabled(Enum.HumanoidStateType.Dead, true)
+		hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, true)
+		hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, true)
+	end
+
+	refreshAllTextsAndTheme()
+	syncStateToTeleport()
+	statusLabel.Text = tr("allOffDone")
+	cheatStatusLabel.Text = tr("allOffDone")
+end
+
 autoGuiBtn.MouseButton1Click:Connect(function()
 	autoShowGuiEnabled = not autoShowGuiEnabled
 	setToggleVisual(autoGuiBtn, autoShowGuiEnabled)
@@ -836,28 +1342,40 @@ autoGuiBtn.MouseButton1Click:Connect(function()
 		showGuiNow()
 	end
 	syncStateToTeleport()
-	cheatStatusLabel.Text = autoShowGuiEnabled and "Авто-ГУІ при перезаході: УВІМК" or "Авто-ГУІ при перезаході: ВИМК"
 end)
 
 autoPickupBtn.MouseButton1Click:Connect(function()
 	autoPickupEnabled = not autoPickupEnabled
 	setToggleVisual(autoPickupBtn, autoPickupEnabled)
+	refreshWorldCaches()
 	syncStateToTeleport()
-	cheatStatusLabel.Text = autoPickupEnabled and "Авто-підбір увімкнено" or "Авто-підбір вимкнено"
 end)
 
 speedJumpBtn.MouseButton1Click:Connect(function()
 	speedJumpEnabled = not speedJumpEnabled
 	setToggleVisual(speedJumpBtn, speedJumpEnabled)
+	if not speedJumpEnabled then
+		local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum.WalkSpeed = 16
+			hum.JumpPower = 50
+		end
+	end
 	syncStateToTeleport()
-	cheatStatusLabel.Text = speedJumpEnabled and "Швидкий біг + стрибок увімкнено" or "Швидкий біг + стрибок вимкнено"
 end)
 
 noclipBtn.MouseButton1Click:Connect(function()
 	noclipEnabled = not noclipEnabled
 	setToggleVisual(noclipBtn, noclipEnabled)
+	rebuildCharacterPartsCache(player.Character)
+	if not noclipEnabled then
+		for _, part in ipairs(cachedCharParts) do
+			if part and part.Parent then
+				part.CanCollide = true
+			end
+		end
+	end
 	syncStateToTeleport()
-	cheatStatusLabel.Text = noclipEnabled and "Ноукліп увімкнено" or "Ноукліп вимкнено"
 end)
 
 espBtn.MouseButton1Click:Connect(function()
@@ -865,14 +1383,12 @@ espBtn.MouseButton1Click:Connect(function()
 	setToggleVisual(espBtn, espEnabled)
 	refreshAllEsp()
 	syncStateToTeleport()
-	cheatStatusLabel.Text = espEnabled and "ЕСП увімкнено" or "ЕСП вимкнено"
 end)
 
 aimbotBtn.MouseButton1Click:Connect(function()
 	aimbotEnabled = not aimbotEnabled
 	setToggleVisual(aimbotBtn, aimbotEnabled)
 	syncStateToTeleport()
-	cheatStatusLabel.Text = aimbotEnabled and "Аїмбот увімкнено" or "Аїмбот вимкнено"
 end)
 
 flyBtn.MouseButton1Click:Connect(function()
@@ -880,10 +1396,8 @@ flyBtn.MouseButton1Click:Connect(function()
 	setToggleVisual(flyBtn, flyEnabled)
 	if flyEnabled then
 		startFly()
-		cheatStatusLabel.Text = "Флай увімкнено"
 	else
 		stopFly()
-		cheatStatusLabel.Text = "Флай вимкнено"
 	end
 	syncStateToTeleport()
 end)
@@ -892,46 +1406,56 @@ antiKbBtn.MouseButton1Click:Connect(function()
 	antiKbEnabled = not antiKbEnabled
 	setToggleVisual(antiKbBtn, antiKbEnabled)
 	syncStateToTeleport()
-	cheatStatusLabel.Text = antiKbEnabled and "Анти-відкид увімкнено" or "Анти-відкид вимкнено"
 end)
 
 antiKillBtn.MouseButton1Click:Connect(function()
 	antiKillEnabled = not antiKillEnabled
 	setToggleVisual(antiKillBtn, antiKillEnabled)
 	syncStateToTeleport()
-	cheatStatusLabel.Text = antiKillEnabled and "Анти-вбивство увімкнено" or "Анти-вбивство вимкнено"
 end)
 
 antiBossBtn.MouseButton1Click:Connect(function()
 	antiBossEnabled = not antiBossEnabled
 	setToggleVisual(antiBossBtn, antiBossEnabled)
+	refreshWorldCaches()
 	syncStateToTeleport()
-	cheatStatusLabel.Text = antiBossEnabled and "Анти-боси увімкнено (яйця в безпеці)" or "Анти-боси вимкнено"
 end)
 
-setToggleVisual(autoGuiBtn, autoShowGuiEnabled)
-setToggleVisual(autoPickupBtn, autoPickupEnabled)
-setToggleVisual(speedJumpBtn, speedJumpEnabled)
-setToggleVisual(noclipBtn, noclipEnabled)
-setToggleVisual(aimbotBtn, aimbotEnabled)
-setToggleVisual(espBtn, espEnabled)
-setToggleVisual(flyBtn, flyEnabled)
-setToggleVisual(antiKbBtn, antiKbEnabled)
-setToggleVisual(antiKillBtn, antiKillEnabled)
-setToggleVisual(antiBossBtn, antiBossEnabled)
+resetBtn.MouseButton1Click:Connect(function()
+	disableAllCheats()
+end)
 
-if autoShowGuiEnabled then
-	showGuiNow()
-end
-if espEnabled then
-	refreshAllEsp()
-end
-if flyEnabled then
-	task.defer(startFly)
+local function applyLanguage(newLang)
+	if currentLang == newLang then
+		return
+	end
+	currentLang = newLang
+	refreshAllTextsAndTheme()
+	syncStateToTeleport()
+	if rebuildSaversList then
+		rebuildSaversList()
+	end
 end
 
-player.CharacterAdded:Connect(function()
+local function applyTheme(newTheme)
+	if not themes[newTheme] then
+		return
+	end
+	currentThemeKey = newTheme
+	refreshAllTextsAndTheme()
+	syncStateToTeleport()
+end
+
+ukLangBtn.MouseButton1Click:Connect(function() applyLanguage("uk") end)
+enLangBtn.MouseButton1Click:Connect(function() applyLanguage("en") end)
+blueThemeBtn.MouseButton1Click:Connect(function() applyTheme("blue") end)
+redThemeBtn.MouseButton1Click:Connect(function() applyTheme("red") end)
+emeraldThemeBtn.MouseButton1Click:Connect(function() applyTheme("emerald") end)
+purpleThemeBtn.MouseButton1Click:Connect(function() applyTheme("purple") end)
+
+player.CharacterAdded:Connect(function(newChar)
 	task.wait(0.3)
+	rebuildCharacterPartsCache(newChar)
 	if autoShowGuiEnabled then
 		showGuiNow()
 	end
@@ -940,6 +1464,9 @@ player.CharacterAdded:Connect(function()
 	end
 	if flyEnabled then
 		startFly()
+	end
+	if antiBossEnabled or autoPickupEnabled then
+		refreshWorldCaches()
 	end
 end)
 
@@ -968,31 +1495,102 @@ local function getClosestTargetHead()
 	return bestHead
 end
 
-RunService.Heartbeat:Connect(function()
+local function getPingMs()
+	local ok, pingSec = pcall(function()
+		return player:GetNetworkPing()
+	end)
+	if ok and type(pingSec) == "number" then
+		return math.max(1, math.floor(pingSec * 1000))
+	end
+	return 0
+end
+
+local function getMaxSlots()
+	if Players.MaxPlayers > 0 then
+		return Players.MaxPlayers
+	end
+	return 9
+end
+
+local function updateStats()
+	local pingMs = getPingMs()
+	local count = #Players:GetPlayers()
+	local maxPlr = getMaxSlots()
+	local tag = (count == 1) and tr("onePlayer") or ((count == 0) and tr("zeroSlots") or "")
+	pingPlayersLabel.Text = string.format(tr("pingPlayers"), pingMs, count, maxPlr, tag)
+	serverInfoLabel.Text = "Place: " .. tostring(game.PlaceId) .. " | JobId: " .. (game.JobId ~= "" and game.JobId or "Studio")
+
+	if espEnabled then
+		local myRoot = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		for plr, objs in pairs(espObjects) do
+			local char = plr.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			local hum = char and char:FindFirstChildOfClass("Humanoid")
+			for _, obj in ipairs(objs) do
+				if obj:IsA("BillboardGui") then
+					local info = obj:FindFirstChild("Info")
+					if info and root and myRoot then
+						local dist = math.floor((root.Position - myRoot.Position).Magnitude)
+						local hp = hum and math.floor(hum.Health) or 0
+						info.Text = plr.DisplayName .. " [" .. tostring(hp) .. " HP | " .. tostring(dist) .. "m]"
+					end
+				end
+			end
+		end
+	end
+end
+
+local statsAccum = 0
+local cacheAccum = 0
+local promptAccum = 0
+
+RunService.Heartbeat:Connect(function(dt)
 	if not gui.Parent then
 		return
+	end
+
+	statsAccum += dt
+	if statsAccum >= 1 then
+		statsAccum = 0
+		updateStats()
+	end
+
+	if antiBossEnabled or autoPickupEnabled then
+		cacheAccum += dt
+		if cacheAccum >= 2.5 then
+			cacheAccum = 0
+			refreshWorldCaches()
+		end
 	end
 
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart")
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 
-	if noclipEnabled and char then
-		for _, part in ipairs(char:GetDescendants()) do
-			if part:IsA("BasePart") then
+	if noclipEnabled and #cachedCharParts > 0 then
+		for _, part in ipairs(cachedCharParts) do
+			if part and part.Parent and part.CanCollide then
 				part.CanCollide = false
 			end
 		end
 	end
 
 	if speedJumpEnabled and hum then
-		hum.WalkSpeed = customWalkSpeed
+		if hum.WalkSpeed ~= customWalkSpeed then
+			hum.WalkSpeed = customWalkSpeed
+		end
 		hum.UseJumpPower = true
-		hum.JumpPower = customJumpPower
+		if hum.JumpPower ~= customJumpPower then
+			hum.JumpPower = customJumpPower
+		end
 	end
 
 	if autoPickupEnabled and root then
-		triggerNearbyPrompts(root.Position)
+		promptAccum += dt
+		if promptAccum >= 0.2 then
+			promptAccum = 0
+			triggerNearbyPrompts(root.Position)
+		end
 	end
 
 	if antiBossEnabled and root then
@@ -1104,51 +1702,6 @@ RunService.RenderStepped:Connect(function()
 	end
 end)
 
-local function getPingMs()
-	local ok, pingSec = pcall(function()
-		return player:GetNetworkPing()
-	end)
-	if ok and type(pingSec) == "number" then
-		return math.max(1, math.floor(pingSec * 1000))
-	end
-	return 0
-end
-
-local function getMaxSlots()
-	if Players.MaxPlayers > 0 then
-		return Players.MaxPlayers
-	end
-	return 9
-end
-
-local function updateStats()
-	local pingMs = getPingMs()
-	local count = #Players:GetPlayers()
-	local maxPlr = getMaxSlots()
-	local tag = (count == 1) and " [1 ГРАВЕЦЬ]" or ((count == 0) and " [0/9]" or "")
-	pingPlayersLabel.Text = "Пінг: " .. tostring(pingMs) .. " ms | Гравців: " .. tostring(count) .. "/" .. tostring(maxPlr) .. tag
-	serverInfoLabel.Text = "Place: " .. tostring(game.PlaceId) .. " | JobId: " .. (game.JobId ~= "" and game.JobId or "Studio")
-
-	if espEnabled then
-		local myRoot = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-		for plr, objs in pairs(espObjects) do
-			local char = plr.Character
-			local root = char and char:FindFirstChild("HumanoidRootPart")
-			local hum = char and char:FindFirstChildOfClass("Humanoid")
-			for _, obj in ipairs(objs) do
-				if obj:IsA("BillboardGui") then
-					local info = obj:FindFirstChild("Info")
-					if info and root and myRoot then
-						local dist = math.floor((root.Position - myRoot.Position).Magnitude)
-						local hp = hum and math.floor(hum.Health) or 0
-						info.Text = plr.DisplayName .. " [" .. tostring(hp) .. " HP | " .. tostring(dist) .. "m]"
-					end
-				end
-			end
-		end
-	end
-end
-
 local function getRootPart(char)
 	if not char then
 		return nil
@@ -1246,7 +1799,7 @@ end
 
 local function hopToNewServer()
 	local payload = syncStateToTeleport()
-	statusLabel.Text = "Статус: перехід на інший сервер..."
+	statusLabel.Text = tr("hoppingServer")
 
 	local options = Instance.new("TeleportOptions")
 	options:SetTeleportData({
@@ -1261,12 +1814,12 @@ local function hopToNewServer()
 			TeleportService:Teleport(game.PlaceId, player)
 		end)
 		if not okFallback then
-			statusLabel.Text = "Помилка переходу: " .. tostring(errFallback)
+			statusLabel.Text = tostring(errFallback)
 		end
 	end
 end
 
-local function rebuildSaversList()
+function rebuildSaversList()
 	for _, child in ipairs(saversScroll:GetChildren()) do
 		if child:IsA("Frame") then
 			child:Destroy()
@@ -1276,6 +1829,7 @@ local function rebuildSaversList()
 	local realFoundCount = 0
 	local maxPlr = getMaxSlots()
 	local currentCount = #Players:GetPlayers()
+	local pingMs = getPingMs()
 
 	for _, saverId in ipairs(saverListIds) do
 		local cf, isRealObject = findSaverObject(saverId)
@@ -1309,9 +1863,11 @@ local function rebuildSaversList()
 		infoLbl.TextYAlignment = Enum.TextYAlignment.Center
 		infoLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
-		local zoneStatus = isEmptyZone and "0 інших (вільно)" or ("Інших поруч: " .. tostring(nearOthers))
-		local modeTag = isRealObject and "Об'єкт мапи" or "Авто-координата"
-		infoLbl.Text = "Сейвер " .. tostring(saverId) .. " (" .. modeTag .. ") • " .. zoneStatus .. "\nПінг: " .. tostring(getPingMs()) .. " ms | Гравців: " .. tostring(currentCount) .. "/" .. tostring(maxPlr)
+		local zoneStatus = isEmptyZone and tr("freeZone") or string.format(tr("nearOthers"), nearOthers)
+		local modeTag = isRealObject and tr("mapObj") or tr("autoCoord")
+		local line1 = string.format(tr("saverLine1"), tostring(saverId), modeTag, zoneStatus)
+		local line2 = string.format(tr("saverLine2"), pingMs, currentCount, maxPlr)
+		infoLbl.Text = line1 .. "\n" .. line2
 		safeSetParent(infoLbl, row)
 
 		local goBtn = Instance.new("TextButton")
@@ -1320,7 +1876,7 @@ local function rebuildSaversList()
 		goBtn.Position = UDim2.new(0.69, 0, 0.5, -16)
 		goBtn.BackgroundColor3 = (saverId == 100) and Color3.fromRGB(165, 80, 215) or (isEmptyZone and Color3.fromRGB(45, 145, 95) or Color3.fromRGB(56, 108, 228))
 		goBtn.BorderSizePixel = 0
-		goBtn.Text = isEmptyZone and "ТП (0/9)" or "ТП"
+		goBtn.Text = isEmptyZone and tr("tpFree") or tr("tpBtn")
 		goBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 		goBtn.TextSize = 10
 		goBtn.Font = Enum.Font.GothamBold
@@ -1333,9 +1889,9 @@ local function rebuildSaversList()
 		goBtn.MouseButton1Click:Connect(function()
 			local targetCf = findSaverObject(saverId)
 			if teleportToCFrame(targetCf) then
-				statusLabel.Text = "Статус: ТП на Сейвер " .. tostring(saverId)
+				statusLabel.Text = string.format(tr("tpSaverDone"), tostring(saverId))
 			else
-				statusLabel.Text = "Статус: персонаж не готовий"
+				statusLabel.Text = tr("charNotReady")
 			end
 		end)
 	end
@@ -1355,7 +1911,7 @@ local function rebuildSaversList()
 	hopLbl.Size = UDim2.new(0.68, -6, 1, -4)
 	hopLbl.Position = UDim2.new(0, 8, 0, 2)
 	hopLbl.BackgroundTransparency = 1
-	hopLbl.Text = "Інший сервер • Авто-ГУІ при вході\nЗараз на сервері: " .. tostring(currentCount) .. "/" .. tostring(maxPlr)
+	hopLbl.Text = tr("hopLine1") .. "\n" .. string.format(tr("hopLine2"), currentCount, maxPlr)
 	hopLbl.TextColor3 = Color3.fromRGB(215, 192, 255)
 	hopLbl.TextSize = 10
 	hopLbl.Font = Enum.Font.GothamSemibold
@@ -1369,7 +1925,7 @@ local function rebuildSaversList()
 	hopBtn.Position = UDim2.new(0.69, 0, 0.5, -16)
 	hopBtn.BackgroundColor3 = Color3.fromRGB(130, 85, 210)
 	hopBtn.BorderSizePixel = 0
-	hopBtn.Text = "ЗМІНИТИ"
+	hopBtn.Text = tr("hopBtn")
 	hopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 	hopBtn.TextSize = 10
 	hopBtn.Font = Enum.Font.GothamBold
@@ -1386,7 +1942,7 @@ local function rebuildSaversList()
 	task.wait()
 	saversScroll.CanvasSize = UDim2.new(0, 0, 0, scrollLayout.AbsoluteContentSize.Y + 12)
 	updateStats()
-	statusLabel.Text = "Статус: сейвери 1-7 + 100 активні (на мапі: " .. tostring(realFoundCount) .. ")"
+	statusLabel.Text = string.format(tr("saversLoaded"), realFoundCount)
 end
 
 local function teleportToEmptySaverOrServer(labelText)
@@ -1394,7 +1950,7 @@ local function teleportToEmptySaverOrServer(labelText)
 		local cf = findSaverObject(saverId)
 		if cf and countOtherPlayersNear(cf, 35) == 0 then
 			if teleportToCFrame(cf) then
-				statusLabel.Text = "Статус: " .. labelText .. " -> Сейвер " .. tostring(saverId)
+				statusLabel.Text = labelText .. " -> " .. tostring(saverId)
 				return
 			end
 		end
@@ -1406,7 +1962,7 @@ end
 tpPlayerBtn.MouseButton1Click:Connect(function()
 	local myRoot = getRootPart(player.Character)
 	if not myRoot then
-		statusLabel.Text = "Статус: персонаж не готовий"
+		statusLabel.Text = tr("charNotReady")
 		return
 	end
 	local closestRoot = nil
@@ -1427,9 +1983,9 @@ tpPlayerBtn.MouseButton1Click:Connect(function()
 	end
 	if closestRoot then
 		teleportToCFrame(closestRoot.CFrame * CFrame.new(0, 0, -4))
-		statusLabel.Text = "Статус: ТП до " .. tostring(closestName)
+		statusLabel.Text = string.format(tr("tpToPlayer"), tostring(closestName))
 	else
-		statusLabel.Text = "Статус: інших гравців немає"
+		statusLabel.Text = tr("noOtherPlayers")
 	end
 end)
 
@@ -1440,12 +1996,13 @@ escapeBtn.MouseButton1Click:Connect(function()
 	setToggleVisual(antiBossBtn, true)
 	setToggleVisual(antiKbBtn, true)
 	setToggleVisual(antiKillBtn, true)
+	refreshWorldCaches()
 	syncStateToTeleport()
-	teleportToEmptySaverOrServer("ВТЕЧА")
+	teleportToEmptySaverOrServer(tr("escape"))
 end)
 
 zeroNineBtn.MouseButton1Click:Connect(function()
-	teleportToEmptySaverOrServer("0/9 вільний")
+	teleportToEmptySaverOrServer(tr("zeroNine"))
 end)
 
 refreshBtn.MouseButton1Click:Connect(function()
@@ -1454,7 +2011,7 @@ end)
 
 TeleportService.TeleportInitFailed:Connect(function(plr, teleportResult)
 	if plr == player then
-		statusLabel.Text = "Помилка ТП: " .. tostring(teleportResult.Name)
+		statusLabel.Text = tostring(teleportResult.Name)
 	end
 end)
 
@@ -1490,17 +2047,7 @@ reopenBtn.MouseButton1Click:Connect(function()
 end)
 
 closeBtn.MouseButton1Click:Connect(function()
-	aimbotEnabled = false
-	espEnabled = false
-	flyEnabled = false
-	noclipEnabled = false
-	speedJumpEnabled = false
-	autoPickupEnabled = false
-	antiKbEnabled = false
-	antiKillEnabled = false
-	antiBossEnabled = false
-	clearAllEsp()
-	stopFly()
+	disableAllCheats()
 	gui:Destroy()
 	reopenGui:Destroy()
 end)
@@ -1542,17 +2089,9 @@ UserInputService.InputChanged:Connect(function(input)
 	end
 end)
 
-local elapsedAccum = 0
-RunService.Heartbeat:Connect(function(dt)
-	elapsedAccum += dt
-	if elapsedAccum >= 1 then
-		elapsedAccum = 0
-		if gui.Parent then
-			updateStats()
-		end
-	end
-end)
-
 Players.PlayerAdded:Connect(rebuildSaversList)
 Players.PlayerRemoving:Connect(rebuildSaversList)
+
+refreshAllTextsAndTheme()
 rebuildSaversList()
+statusLabel.Text = tr("statusReady")
