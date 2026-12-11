@@ -85,87 +85,93 @@ safeSetParent(reopenGui, playerGui)
 
 local reopenBtn = Instance.new("TextButton")
 reopenBtn.Name = "ReopenBtn"
-reopenBtn.Size = UDim2.new(0, 146, 0, 34)
-reopenBtn.Position = UDim2.new(0, 14, 0.5, -17)
-reopenBtn.BackgroundColor3 = Color3.fromRGB(28, 32, 42)
-reopenBtn.BackgroundTransparency = 0.1
+reopenBtn.Size = UDim2.new(0, 156, 0, 36)
+reopenBtn.Position = UDim2.new(0, 14, 0.5, -18)
+reopenBtn.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
+reopenBtn.BackgroundTransparency = 0.05
 reopenBtn.BorderSizePixel = 0
 reopenBtn.Text = "ВІДКРИТИ МЕНЮ [E]"
-reopenBtn.TextColor3 = Color3.fromRGB(240, 245, 255)
+reopenBtn.TextColor3 = Color3.fromRGB(245, 248, 255)
 reopenBtn.TextSize = 11
 reopenBtn.Font = Enum.Font.GothamBold
 reopenBtn.Visible = false
 safeSetParent(reopenBtn, reopenGui)
 
 local reopenCorner = Instance.new("UICorner")
-reopenCorner.CornerRadius = UDim.new(0, 8)
+reopenCorner.CornerRadius = UDim.new(0, 10)
 safeSetParent(reopenCorner, reopenBtn)
 
 local reopenStroke = Instance.new("UIStroke")
-reopenStroke.Color = Color3.fromRGB(80, 125, 220)
-reopenStroke.Thickness = 1
+reopenStroke.Color = Color3.fromRGB(88, 138, 245)
+reopenStroke.Thickness = 1.4
 safeSetParent(reopenStroke, reopenBtn)
 
 local mainFrame = Instance.new("Frame")
 mainFrame.Name = "MainFrame"
-mainFrame.Size = UDim2.new(0, 328, 0, 580)
-mainFrame.Position = UDim2.new(0.5, -164, 0.5, -290)
-mainFrame.BackgroundColor3 = Color3.fromRGB(19, 21, 27)
-mainFrame.BackgroundTransparency = 0.08
+mainFrame.Size = UDim2.new(0, 344, 0, 560)
+mainFrame.Position = UDim2.new(0.5, -172, 0.5, -280)
+mainFrame.BackgroundColor3 = Color3.fromRGB(16, 19, 26)
+mainFrame.BackgroundTransparency = 0.04
 mainFrame.BorderSizePixel = 0
 mainFrame.Active = true
 mainFrame.Visible = true
 safeSetParent(mainFrame, gui)
 
 local mainCorner = Instance.new("UICorner")
-mainCorner.CornerRadius = UDim.new(0, 12)
+mainCorner.CornerRadius = UDim.new(0, 14)
 safeSetParent(mainCorner, mainFrame)
 
 local mainStroke = Instance.new("UIStroke")
-mainStroke.Color = Color3.fromRGB(75, 85, 110)
-mainStroke.Thickness = 1
+mainStroke.Color = Color3.fromRGB(70, 84, 118)
+mainStroke.Thickness = 1.2
 safeSetParent(mainStroke, mainFrame)
 
 local topBar = Instance.new("Frame")
 topBar.Name = "TopBar"
-topBar.Size = UDim2.new(1, 0, 0, 38)
-topBar.BackgroundColor3 = Color3.fromRGB(28, 31, 40)
-topBar.BackgroundTransparency = 0.1
+topBar.Size = UDim2.new(1, 0, 0, 44)
+topBar.BackgroundColor3 = Color3.fromRGB(23, 27, 37)
+topBar.BackgroundTransparency = 0.05
 topBar.BorderSizePixel = 0
 safeSetParent(topBar, mainFrame)
 
 local topCorner = Instance.new("UICorner")
-topCorner.CornerRadius = UDim.new(0, 12)
+topCorner.CornerRadius = UDim.new(0, 14)
 safeSetParent(topCorner, topBar)
 
 local topFix = Instance.new("Frame")
-topFix.Size = UDim2.new(1, 0, 0, 10)
-topFix.Position = UDim2.new(0, 0, 1, -10)
-topFix.BackgroundColor3 = Color3.fromRGB(28, 31, 40)
-topFix.BackgroundTransparency = 0.1
+topFix.Size = UDim2.new(1, 0, 0, 12)
+topFix.Position = UDim2.new(0, 0, 1, -12)
+topFix.BackgroundColor3 = Color3.fromRGB(23, 27, 37)
+topFix.BackgroundTransparency = 0.05
 topFix.BorderSizePixel = 0
 safeSetParent(topFix, topBar)
 
+local accentLine = Instance.new("Frame")
+accentLine.Size = UDim2.new(1, 0, 0, 2)
+accentLine.Position = UDim2.new(0, 0, 1, -2)
+accentLine.BackgroundColor3 = Color3.fromRGB(82, 134, 245)
+accentLine.BorderSizePixel = 0
+safeSetParent(accentLine, topBar)
+
 local titleLabel = Instance.new("TextLabel")
-titleLabel.Size = UDim2.new(1, -86, 1, 0)
-titleLabel.Position = UDim2.new(0, 12, 0, 0)
+titleLabel.Size = UDim2.new(1, -92, 1, 0)
+titleLabel.Position = UDim2.new(0, 14, 0, 0)
 titleLabel.BackgroundTransparency = 1
-titleLabel.Text = "СЕЙВЕРИ ТА ЧИТИ PRO [E]"
-titleLabel.TextColor3 = Color3.fromRGB(235, 240, 250)
+titleLabel.Text = "NEXUS SAVER & CHEAT GUI [E]"
+titleLabel.TextColor3 = Color3.fromRGB(242, 246, 255)
 titleLabel.TextSize = 13
-titleLabel.Font = Enum.Font.GothamBold
+titleLabel.Font = Enum.Font.GothamBlack
 titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 safeSetParent(titleLabel, topBar)
 
 local minBtn = Instance.new("TextButton")
 minBtn.Name = "MinimizeBtn"
-minBtn.Size = UDim2.new(0, 30, 0, 26)
-minBtn.Position = UDim2.new(1, -72, 0.5, -13)
-minBtn.BackgroundColor3 = Color3.fromRGB(45, 50, 65)
-minBtn.BackgroundTransparency = 0.15
+minBtn.Size = UDim2.new(0, 30, 0, 28)
+minBtn.Position = UDim2.new(1, -74, 0.5, -14)
+minBtn.BackgroundColor3 = Color3.fromRGB(40, 46, 62)
 minBtn.BorderSizePixel = 0
 minBtn.Text = "_"
-minBtn.TextColor3 = Color3.fromRGB(240, 240, 240)
+minBtn.TextColor3 = Color3.fromRGB(240, 245, 255)
 minBtn.TextSize = 15
 minBtn.Font = Enum.Font.GothamBold
 safeSetParent(minBtn, topBar)
@@ -176,10 +182,9 @@ safeSetParent(minCorner, minBtn)
 
 local closeBtn = Instance.new("TextButton")
 closeBtn.Name = "CloseBtn"
-closeBtn.Size = UDim2.new(0, 30, 0, 26)
-closeBtn.Position = UDim2.new(1, -36, 0.5, -13)
-closeBtn.BackgroundColor3 = Color3.fromRGB(165, 45, 55)
-closeBtn.BackgroundTransparency = 0.15
+closeBtn.Size = UDim2.new(0, 30, 0, 28)
+closeBtn.Position = UDim2.new(1, -38, 0.5, -14)
+closeBtn.BackgroundColor3 = Color3.fromRGB(178, 48, 64)
 closeBtn.BorderSizePixel = 0
 closeBtn.Text = "×"
 closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -192,180 +197,157 @@ closeCorner.CornerRadius = UDim.new(0, 8)
 safeSetParent(closeCorner, closeBtn)
 
 local tabsBar = Instance.new("Frame")
-tabsBar.Size = UDim2.new(1, -16, 0, 32)
-tabsBar.Position = UDim2.new(0, 8, 0, 42)
-tabsBar.BackgroundTransparency = 1
+tabsBar.Size = UDim2.new(1, -20, 0, 34)
+tabsBar.Position = UDim2.new(0, 10, 0, 50)
+tabsBar.BackgroundColor3 = Color3.fromRGB(22, 26, 35)
+tabsBar.BorderSizePixel = 0
 safeSetParent(tabsBar, mainFrame)
 
-local saversTabBtn = Instance.new("TextButton")
-saversTabBtn.Size = UDim2.new(0.5, -3, 1, 0)
-saversTabBtn.Position = UDim2.new(0, 0, 0, 0)
-saversTabBtn.BackgroundColor3 = Color3.fromRGB(48, 95, 210)
-saversTabBtn.BorderSizePixel = 0
-saversTabBtn.Text = "СЕЙВЕРИ 1-7 + 100"
-saversTabBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-saversTabBtn.TextSize = 11
-saversTabBtn.Font = Enum.Font.GothamBold
-safeSetParent(saversTabBtn, tabsBar)
+local tabsCorner = Instance.new("UICorner")
+tabsCorner.CornerRadius = UDim.new(0, 10)
+safeSetParent(tabsCorner, tabsBar)
 
-local saversTabCorner = Instance.new("UICorner")
-saversTabCorner.CornerRadius = UDim.new(0, 8)
-safeSetParent(saversTabCorner, saversTabBtn)
+local function makeTabBtn(textStr, xScale, xOffset, wScale, wOffset)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(wScale, wOffset, 1, -6)
+	b.Position = UDim2.new(xScale, xOffset, 0, 3)
+	b.BackgroundColor3 = Color3.fromRGB(32, 37, 49)
+	b.BorderSizePixel = 0
+	b.Text = textStr
+	b.TextColor3 = Color3.fromRGB(195, 206, 230)
+	b.TextSize = 10
+	b.Font = Enum.Font.GothamBold
+	safeSetParent(b, tabsBar)
 
-local cheatsTabBtn = Instance.new("TextButton")
-cheatsTabBtn.Size = UDim2.new(0.5, -3, 1, 0)
-cheatsTabBtn.Position = UDim2.new(0.5, 3, 0, 0)
-cheatsTabBtn.BackgroundColor3 = Color3.fromRGB(36, 40, 52)
-cheatsTabBtn.BorderSizePixel = 0
-cheatsTabBtn.Text = "РОЗДІЛ ЧИТИ (10+)"
-cheatsTabBtn.TextColor3 = Color3.fromRGB(210, 220, 240)
-cheatsTabBtn.TextSize = 11
-cheatsTabBtn.Font = Enum.Font.GothamBold
-safeSetParent(cheatsTabBtn, tabsBar)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 8)
+	safeSetParent(c, b)
+	return b
+end
 
-local cheatsTabCorner = Instance.new("UICorner")
-cheatsTabCorner.CornerRadius = UDim.new(0, 8)
-safeSetParent(cheatsTabCorner, cheatsTabBtn)
+local saversTabBtn = makeTabBtn("СЕЙВЕРИ", 0, 3, 0.34, -4)
+local cheatsTabBtn = makeTabBtn("ЧИТИ", 0.34, 1, 0.32, -2)
+local moveTabBtn = makeTabBtn("РУХ / ТП", 0.66, 1, 0.34, -4)
 
 local saversPage = Instance.new("Frame")
 saversPage.Name = "SaversPage"
-saversPage.Size = UDim2.new(1, -16, 1, -84)
-saversPage.Position = UDim2.new(0, 8, 0, 78)
+saversPage.Size = UDim2.new(1, -20, 1, -118)
+saversPage.Position = UDim2.new(0, 10, 0, 90)
 saversPage.BackgroundTransparency = 1
 saversPage.ClipsDescendants = true
 safeSetParent(saversPage, mainFrame)
 
 local cheatsPage = Instance.new("Frame")
 cheatsPage.Name = "CheatsPage"
-cheatsPage.Size = UDim2.new(1, -16, 1, -84)
-cheatsPage.Position = UDim2.new(0, 8, 0, 78)
+cheatsPage.Size = UDim2.new(1, -20, 1, -118)
+cheatsPage.Position = UDim2.new(0, 10, 0, 90)
 cheatsPage.BackgroundTransparency = 1
 cheatsPage.ClipsDescendants = true
 cheatsPage.Visible = false
 safeSetParent(cheatsPage, mainFrame)
 
-saversTabBtn.MouseButton1Click:Connect(function()
-	saversPage.Visible = true
-	cheatsPage.Visible = false
-	saversTabBtn.BackgroundColor3 = Color3.fromRGB(48, 95, 210)
-	saversTabBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-	cheatsTabBtn.BackgroundColor3 = Color3.fromRGB(36, 40, 52)
-	cheatsTabBtn.TextColor3 = Color3.fromRGB(210, 220, 240)
-end)
+local movePage = Instance.new("Frame")
+movePage.Name = "MovePage"
+movePage.Size = UDim2.new(1, -20, 1, -118)
+movePage.Position = UDim2.new(0, 10, 0, 90)
+movePage.BackgroundTransparency = 1
+movePage.ClipsDescendants = true
+movePage.Visible = false
+safeSetParent(movePage, mainFrame)
 
-cheatsTabBtn.MouseButton1Click:Connect(function()
-	saversPage.Visible = false
-	cheatsPage.Visible = true
-	cheatsTabBtn.BackgroundColor3 = Color3.fromRGB(165, 55, 75)
-	cheatsTabBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-	saversTabBtn.BackgroundColor3 = Color3.fromRGB(36, 40, 52)
-	saversTabBtn.TextColor3 = Color3.fromRGB(210, 220, 240)
-end)
+local function selectTab(activeName)
+	saversPage.Visible = (activeName == "savers")
+	cheatsPage.Visible = (activeName == "cheats")
+	movePage.Visible = (activeName == "move")
+
+	saversTabBtn.BackgroundColor3 = (activeName == "savers") and Color3.fromRGB(56, 108, 228) or Color3.fromRGB(32, 37, 49)
+	saversTabBtn.TextColor3 = (activeName == "savers") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 206, 230)
+
+	cheatsTabBtn.BackgroundColor3 = (activeName == "cheats") and Color3.fromRGB(185, 58, 82) or Color3.fromRGB(32, 37, 49)
+	cheatsTabBtn.TextColor3 = (activeName == "cheats") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 206, 230)
+
+	moveTabBtn.BackgroundColor3 = (activeName == "move") and Color3.fromRGB(45, 148, 102) or Color3.fromRGB(32, 37, 49)
+	moveTabBtn.TextColor3 = (activeName == "move") and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(195, 206, 230)
+end
+
+selectTab("savers")
+saversTabBtn.MouseButton1Click:Connect(function() selectTab("savers") end)
+cheatsTabBtn.MouseButton1Click:Connect(function() selectTab("cheats") end)
+moveTabBtn.MouseButton1Click:Connect(function() selectTab("move") end)
 
 local statsCard = Instance.new("Frame")
-statsCard.Size = UDim2.new(1, 0, 0, 54)
-statsCard.BackgroundColor3 = Color3.fromRGB(27, 30, 38)
-statsCard.BackgroundTransparency = 0.2
+statsCard.Size = UDim2.new(1, 0, 0, 56)
+statsCard.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
 statsCard.BorderSizePixel = 0
 safeSetParent(statsCard, saversPage)
 
 local statsCorner = Instance.new("UICorner")
-statsCorner.CornerRadius = UDim.new(0, 8)
+statsCorner.CornerRadius = UDim.new(0, 10)
 safeSetParent(statsCorner, statsCard)
 
+local statsStroke = Instance.new("UIStroke")
+statsStroke.Color = Color3.fromRGB(52, 62, 86)
+statsStroke.Thickness = 1
+safeSetParent(statsStroke, statsCard)
+
 local pingPlayersLabel = Instance.new("TextLabel")
-pingPlayersLabel.Size = UDim2.new(1, -12, 0, 22)
-pingPlayersLabel.Position = UDim2.new(0, 6, 0, 4)
+pingPlayersLabel.Size = UDim2.new(1, -14, 0, 22)
+pingPlayersLabel.Position = UDim2.new(0, 8, 0, 5)
 pingPlayersLabel.BackgroundTransparency = 1
 pingPlayersLabel.Text = "Пінг: -- ms | Гравців: 0/9"
-pingPlayersLabel.TextColor3 = Color3.fromRGB(120, 225, 165)
+pingPlayersLabel.TextColor3 = Color3.fromRGB(115, 232, 168)
 pingPlayersLabel.TextSize = 12
 pingPlayersLabel.Font = Enum.Font.GothamBold
 pingPlayersLabel.TextXAlignment = Enum.TextXAlignment.Left
 safeSetParent(pingPlayersLabel, statsCard)
 
 local serverInfoLabel = Instance.new("TextLabel")
-serverInfoLabel.Size = UDim2.new(1, -12, 0, 20)
-serverInfoLabel.Position = UDim2.new(0, 6, 0, 28)
+serverInfoLabel.Size = UDim2.new(1, -14, 0, 20)
+serverInfoLabel.Position = UDim2.new(0, 8, 0, 29)
 serverInfoLabel.BackgroundTransparency = 1
 serverInfoLabel.Text = "Place: " .. tostring(game.PlaceId)
-serverInfoLabel.TextColor3 = Color3.fromRGB(185, 198, 225)
+serverInfoLabel.TextColor3 = Color3.fromRGB(178, 192, 222)
 serverInfoLabel.TextSize = 10
 serverInfoLabel.Font = Enum.Font.Gotham
 serverInfoLabel.TextXAlignment = Enum.TextXAlignment.Left
 serverInfoLabel.TextTruncate = Enum.TextTruncate.AtEnd
 safeSetParent(serverInfoLabel, statsCard)
 
-local refreshBtn = Instance.new("TextButton")
-refreshBtn.Name = "RefreshBtn"
-refreshBtn.Size = UDim2.new(0.25, -3, 0, 30)
-refreshBtn.Position = UDim2.new(0, 0, 0, 60)
-refreshBtn.BackgroundColor3 = Color3.fromRGB(42, 130, 90)
-refreshBtn.BorderSizePixel = 0
-refreshBtn.Text = "ОНОВИТИ"
-refreshBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-refreshBtn.TextSize = 9
-refreshBtn.Font = Enum.Font.GothamBold
-safeSetParent(refreshBtn, saversPage)
+local actionBar = Instance.new("Frame")
+actionBar.Size = UDim2.new(1, 0, 0, 32)
+actionBar.Position = UDim2.new(0, 0, 0, 62)
+actionBar.BackgroundTransparency = 1
+safeSetParent(actionBar, saversPage)
 
-local refreshCorner = Instance.new("UICorner")
-refreshCorner.CornerRadius = UDim.new(0, 8)
-safeSetParent(refreshCorner, refreshBtn)
+local function makeQuickBtn(parentObj, txt, color3, xScale, wScale)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(wScale, -4, 1, 0)
+	b.Position = UDim2.new(xScale, 2, 0, 0)
+	b.BackgroundColor3 = color3
+	b.BorderSizePixel = 0
+	b.Text = txt
+	b.TextColor3 = Color3.fromRGB(255, 255, 255)
+	b.TextSize = 9
+	b.Font = Enum.Font.GothamBold
+	safeSetParent(b, parentObj)
 
-local zeroNineBtn = Instance.new("TextButton")
-zeroNineBtn.Name = "ZeroNineBtn"
-zeroNineBtn.Size = UDim2.new(0.25, -3, 0, 30)
-zeroNineBtn.Position = UDim2.new(0.25, 1, 0, 60)
-zeroNineBtn.BackgroundColor3 = Color3.fromRGB(48, 120, 200)
-zeroNineBtn.BorderSizePixel = 0
-zeroNineBtn.Text = "ДЕ 0/9"
-zeroNineBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-zeroNineBtn.TextSize = 9
-zeroNineBtn.Font = Enum.Font.GothamBold
-safeSetParent(zeroNineBtn, saversPage)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 8)
+	safeSetParent(c, b)
+	return b
+end
 
-local zeroNineCorner = Instance.new("UICorner")
-zeroNineCorner.CornerRadius = UDim.new(0, 8)
-safeSetParent(zeroNineCorner, zeroNineBtn)
-
-local tpPlayerBtn = Instance.new("TextButton")
-tpPlayerBtn.Name = "TpPlayerBtn"
-tpPlayerBtn.Size = UDim2.new(0.25, -3, 0, 30)
-tpPlayerBtn.Position = UDim2.new(0.5, 2, 0, 60)
-tpPlayerBtn.BackgroundColor3 = Color3.fromRGB(165, 110, 35)
-tpPlayerBtn.BorderSizePixel = 0
-tpPlayerBtn.Text = "ТП ГРАВЕЦЬ"
-tpPlayerBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-tpPlayerBtn.TextSize = 9
-tpPlayerBtn.Font = Enum.Font.GothamBold
-safeSetParent(tpPlayerBtn, saversPage)
-
-local tpPlayerCorner = Instance.new("UICorner")
-tpPlayerCorner.CornerRadius = UDim.new(0, 8)
-safeSetParent(tpPlayerCorner, tpPlayerBtn)
-
-local escapeBtn = Instance.new("TextButton")
-escapeBtn.Name = "EscapeBtn"
-escapeBtn.Size = UDim2.new(0.25, -2, 0, 30)
-escapeBtn.Position = UDim2.new(0.75, 2, 0, 60)
-escapeBtn.BackgroundColor3 = Color3.fromRGB(175, 50, 70)
-escapeBtn.BorderSizePixel = 0
-escapeBtn.Text = "ВТЕЧА!"
-escapeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-escapeBtn.TextSize = 9
-escapeBtn.Font = Enum.Font.GothamBold
-safeSetParent(escapeBtn, saversPage)
-
-local escapeCorner = Instance.new("UICorner")
-escapeCorner.CornerRadius = UDim.new(0, 8)
-safeSetParent(escapeCorner, escapeBtn)
+local refreshBtn = makeQuickBtn(actionBar, "ОНОВИТИ", Color3.fromRGB(42, 134, 92), 0, 0.25)
+local zeroNineBtn = makeQuickBtn(actionBar, "ДЕ 0/9", Color3.fromRGB(52, 122, 210), 0.25, 0.25)
+local tpPlayerBtn = makeQuickBtn(actionBar, "ТП ГРАВЕЦЬ", Color3.fromRGB(168, 112, 36), 0.50, 0.25)
+local escapeBtn = makeQuickBtn(actionBar, "ВТЕЧА!", Color3.fromRGB(182, 48, 72), 0.75, 0.25)
 
 local statusLabel = Instance.new("TextLabel")
 statusLabel.Size = UDim2.new(1, 0, 0, 18)
-statusLabel.Position = UDim2.new(0, 0, 0, 96)
+statusLabel.Position = UDim2.new(0, 0, 0, 98)
 statusLabel.BackgroundTransparency = 1
 statusLabel.Text = "Статус: усі сейвери 1-7 + 100 готові"
-statusLabel.TextColor3 = Color3.fromRGB(220, 185, 110)
+statusLabel.TextColor3 = Color3.fromRGB(228, 192, 114)
 statusLabel.TextSize = 11
 statusLabel.Font = Enum.Font.GothamSemibold
 statusLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -373,17 +355,17 @@ statusLabel.TextTruncate = Enum.TextTruncate.AtEnd
 safeSetParent(statusLabel, saversPage)
 
 local saversScroll = Instance.new("ScrollingFrame")
-saversScroll.Size = UDim2.new(1, 0, 1, -118)
-saversScroll.Position = UDim2.new(0, 0, 0, 118)
-saversScroll.BackgroundColor3 = Color3.fromRGB(27, 30, 38)
-saversScroll.BackgroundTransparency = 0.25
+saversScroll.Size = UDim2.new(1, 0, 1, -120)
+saversScroll.Position = UDim2.new(0, 0, 0, 120)
+saversScroll.BackgroundColor3 = Color3.fromRGB(22, 26, 35)
+saversScroll.BackgroundTransparency = 0.15
 saversScroll.BorderSizePixel = 0
 saversScroll.ScrollBarThickness = 4
 saversScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 safeSetParent(saversScroll, saversPage)
 
 local scrollCorner = Instance.new("UICorner")
-scrollCorner.CornerRadius = UDim.new(0, 8)
+scrollCorner.CornerRadius = UDim.new(0, 10)
 safeSetParent(scrollCorner, saversScroll)
 
 local scrollLayout = Instance.new("UIListLayout")
@@ -401,8 +383,8 @@ local cheatStatusLabel = Instance.new("TextLabel")
 cheatStatusLabel.Size = UDim2.new(1, 0, 0, 20)
 cheatStatusLabel.Position = UDim2.new(0, 0, 0, 0)
 cheatStatusLabel.BackgroundTransparency = 1
-cheatStatusLabel.Text = "Клавіша E: меню | Розширений набір функцій"
-cheatStatusLabel.TextColor3 = Color3.fromRGB(220, 185, 110)
+cheatStatusLabel.Text = "Клавіша E: меню | Активні модулі захисту та бою"
+cheatStatusLabel.TextColor3 = Color3.fromRGB(228, 192, 114)
 cheatStatusLabel.TextSize = 10
 cheatStatusLabel.Font = Enum.Font.GothamBold
 cheatStatusLabel.TextXAlignment = Enum.TextXAlignment.Left
@@ -421,24 +403,41 @@ local cheatsLayout = Instance.new("UIListLayout")
 cheatsLayout.Padding = UDim.new(0, 6)
 safeSetParent(cheatsLayout, cheatsScroll)
 
+local moveScroll = Instance.new("ScrollingFrame")
+moveScroll.Size = UDim2.new(1, 0, 1, 0)
+moveScroll.Position = UDim2.new(0, 0, 0, 0)
+moveScroll.BackgroundTransparency = 1
+moveScroll.BorderSizePixel = 0
+moveScroll.ScrollBarThickness = 4
+moveScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+safeSetParent(moveScroll, movePage)
+
+local moveLayout = Instance.new("UIListLayout")
+moveLayout.Padding = UDim.new(0, 6)
+safeSetParent(moveLayout, moveScroll)
+
 local function createToggleCard(parentFrame, titleText, descText)
 	local card = Instance.new("Frame")
 	card.Size = UDim2.new(1, -6, 0, 62)
-	card.BackgroundColor3 = Color3.fromRGB(27, 30, 38)
-	card.BackgroundTransparency = 0.2
+	card.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
 	card.BorderSizePixel = 0
 	safeSetParent(card, parentFrame)
 
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 8)
+	corner.CornerRadius = UDim.new(0, 10)
 	safeSetParent(corner, card)
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(48, 57, 78)
+	stroke.Thickness = 1
+	safeSetParent(stroke, card)
 
 	local title = Instance.new("TextLabel")
 	title.Size = UDim2.new(0.66, -8, 0, 22)
 	title.Position = UDim2.new(0, 10, 0, 6)
 	title.BackgroundTransparency = 1
 	title.Text = titleText
-	title.TextColor3 = Color3.fromRGB(240, 245, 255)
+	title.TextColor3 = Color3.fromRGB(242, 246, 255)
 	title.TextSize = 12
 	title.Font = Enum.Font.GothamBold
 	title.TextXAlignment = Enum.TextXAlignment.Left
@@ -449,7 +448,7 @@ local function createToggleCard(parentFrame, titleText, descText)
 	desc.Position = UDim2.new(0, 10, 0, 28)
 	desc.BackgroundTransparency = 1
 	desc.Text = descText
-	desc.TextColor3 = Color3.fromRGB(165, 178, 205)
+	desc.TextColor3 = Color3.fromRGB(168, 182, 210)
 	desc.TextSize = 10
 	desc.Font = Enum.Font.Gotham
 	desc.TextXAlignment = Enum.TextXAlignment.Left
@@ -457,12 +456,12 @@ local function createToggleCard(parentFrame, titleText, descText)
 	safeSetParent(desc, card)
 
 	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(0.31, -8, 0, 34)
-	btn.Position = UDim2.new(0.68, 0, 0.5, -17)
-	btn.BackgroundColor3 = Color3.fromRGB(55, 62, 78)
+	btn.Size = UDim2.new(0.30, -6, 0, 34)
+	btn.Position = UDim2.new(0.69, 0, 0.5, -17)
+	btn.BackgroundColor3 = Color3.fromRGB(52, 59, 75)
 	btn.BorderSizePixel = 0
 	btn.Text = "ВИМК"
-	btn.TextColor3 = Color3.fromRGB(235, 240, 250)
+	btn.TextColor3 = Color3.fromRGB(238, 243, 255)
 	btn.TextSize = 11
 	btn.Font = Enum.Font.GothamBold
 	safeSetParent(btn, card)
@@ -476,24 +475,24 @@ end
 
 local autoGuiBtn = createToggleCard(cheatsScroll, "АВТО-ГУІ ПРИ ПЕРЕЗАХОДІ", "ГУІ автоматично з'являється після перезаходу")
 local autoPickupBtn = createToggleCard(cheatsScroll, "АВТО-ПІДБІР (Auto Egg/Loot)", "Активує ближні ProximityPrompt та збір яєць")
-local speedJumpBtn = createToggleCard(cheatsScroll, "ШВИДКИЙ БІГ + СТРИБОК", "Підвищує швидкість пересування і висоту стрибка")
-local noclipBtn = createToggleCard(cheatsScroll, "НОУКЛІП (Noclip)", "Проходження крізь стіни та перешкоди")
 local aimbotBtn = createToggleCard(cheatsScroll, "АЇМБОТ (Aimbot)", "Наводить камеру на найближчого гравця")
 local espBtn = createToggleCard(cheatsScroll, "ЕСП (ESP Box + Нік)", "Підсвітка гравців крізь стіни та дистанція")
-local flyBtn = createToggleCard(cheatsScroll, "ФЛАЙ (Fly)", "Політ за камерою (WASD / джойстик)")
 local antiKbBtn = createToggleCard(cheatsScroll, "АНТИ-ВІДКИД (No Knockback)", "Прибирає відкидання та сторонні імпульси")
 local antiKillBtn = createToggleCard(cheatsScroll, "АНТИ-ВБИВСТВО (Anti-Kill)", "Захист від смерті, HP та падіння/Ragdoll")
 local antiBossBtn = createToggleCard(cheatsScroll, "АНТИ-БОСИ (Egg Thief Safe)", "Боси не чіпають при крадіжці яєць і втечі")
 
+local flyBtn = createToggleCard(moveScroll, "ФЛАЙ (Fly)", "Політ за камерою (WASD / джойстик)")
+local noclipBtn = createToggleCard(moveScroll, "НОУКЛІП (Noclip)", "Проходження крізь стіни та перешкоди")
+local speedJumpBtn = createToggleCard(moveScroll, "ШВИДКИЙ БІГ + СТРИБОК", "Підвищує швидкість пересування і висоту стрибка")
+
 local speedBox = Instance.new("Frame")
-speedBox.Size = UDim2.new(1, -6, 0, 46)
-speedBox.BackgroundColor3 = Color3.fromRGB(27, 30, 38)
-speedBox.BackgroundTransparency = 0.2
+speedBox.Size = UDim2.new(1, -6, 0, 50)
+speedBox.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
 speedBox.BorderSizePixel = 0
-safeSetParent(speedBox, cheatsScroll)
+safeSetParent(speedBox, moveScroll)
 
 local speedCorner = Instance.new("UICorner")
-speedCorner.CornerRadius = UDim.new(0, 8)
+speedCorner.CornerRadius = UDim.new(0, 10)
 safeSetParent(speedCorner, speedBox)
 
 local flySpeedLabel = Instance.new("TextLabel")
@@ -501,16 +500,16 @@ flySpeedLabel.Size = UDim2.new(0.54, -8, 1, 0)
 flySpeedLabel.Position = UDim2.new(0, 10, 0, 0)
 flySpeedLabel.BackgroundTransparency = 1
 flySpeedLabel.Text = "Швидкість Fly: " .. tostring(savedConfig.flySpeed)
-flySpeedLabel.TextColor3 = Color3.fromRGB(220, 230, 250)
+flySpeedLabel.TextColor3 = Color3.fromRGB(226, 236, 255)
 flySpeedLabel.TextSize = 12
 flySpeedLabel.Font = Enum.Font.GothamBold
 flySpeedLabel.TextXAlignment = Enum.TextXAlignment.Left
 safeSetParent(flySpeedLabel, speedBox)
 
 local speedDownBtn = Instance.new("TextButton")
-speedDownBtn.Size = UDim2.new(0.2, -4, 0, 30)
-speedDownBtn.Position = UDim2.new(0.56, 0, 0.5, -15)
-speedDownBtn.BackgroundColor3 = Color3.fromRGB(50, 56, 72)
+speedDownBtn.Size = UDim2.new(0.2, -4, 0, 32)
+speedDownBtn.Position = UDim2.new(0.56, 0, 0.5, -16)
+speedDownBtn.BackgroundColor3 = Color3.fromRGB(48, 54, 70)
 speedDownBtn.BorderSizePixel = 0
 speedDownBtn.Text = "-15"
 speedDownBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -519,13 +518,13 @@ speedDownBtn.Font = Enum.Font.GothamBold
 safeSetParent(speedDownBtn, speedBox)
 
 local sdCorner = Instance.new("UICorner")
-sdCorner.CornerRadius = UDim.new(0, 6)
+sdCorner.CornerRadius = UDim.new(0, 7)
 safeSetParent(sdCorner, speedDownBtn)
 
 local speedUpBtn = Instance.new("TextButton")
-speedUpBtn.Size = UDim2.new(0.2, -4, 0, 30)
-speedUpBtn.Position = UDim2.new(0.78, 0, 0.5, -15)
-speedUpBtn.BackgroundColor3 = Color3.fromRGB(48, 95, 210)
+speedUpBtn.Size = UDim2.new(0.2, -4, 0, 32)
+speedUpBtn.Position = UDim2.new(0.78, 0, 0.5, -16)
+speedUpBtn.BackgroundColor3 = Color3.fromRGB(56, 108, 228)
 speedUpBtn.BorderSizePixel = 0
 speedUpBtn.Text = "+15"
 speedUpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -534,11 +533,28 @@ speedUpBtn.Font = Enum.Font.GothamBold
 safeSetParent(speedUpBtn, speedBox)
 
 local suCorner = Instance.new("UICorner")
-suCorner.CornerRadius = UDim.new(0, 6)
+suCorner.CornerRadius = UDim.new(0, 7)
 safeSetParent(suCorner, speedUpBtn)
+
+local footerBar = Instance.new("Frame")
+footerBar.Size = UDim2.new(1, -20, 0, 22)
+footerBar.Position = UDim2.new(0, 10, 1, -26)
+footerBar.BackgroundTransparency = 1
+safeSetParent(footerBar, mainFrame)
+
+local footerLabel = Instance.new("TextLabel")
+footerLabel.Size = UDim2.new(1, 0, 1, 0)
+footerLabel.BackgroundTransparency = 1
+footerLabel.Text = "E — меню • Перетягуй за шапку • Автозбереження стану"
+footerLabel.TextColor3 = Color3.fromRGB(132, 148, 180)
+footerLabel.TextSize = 10
+footerLabel.Font = Enum.Font.GothamMedium
+footerLabel.TextXAlignment = Enum.TextXAlignment.Center
+safeSetParent(footerLabel, footerBar)
 
 task.wait()
 cheatsScroll.CanvasSize = UDim2.new(0, 0, 0, cheatsLayout.AbsoluteContentSize.Y + 10)
+moveScroll.CanvasSize = UDim2.new(0, 0, 0, moveLayout.AbsoluteContentSize.Y + 10)
 
 local autoShowGuiEnabled = savedConfig.autoShowGui ~= false
 local autoPickupEnabled = savedConfig.autoPickup == true
@@ -588,10 +604,10 @@ end
 
 local function setToggleVisual(btn, state)
 	if state then
-		btn.BackgroundColor3 = Color3.fromRGB(45, 150, 95)
+		btn.BackgroundColor3 = Color3.fromRGB(45, 152, 98)
 		btn.Text = "УВІМК"
 	else
-		btn.BackgroundColor3 = Color3.fromRGB(55, 62, 78)
+		btn.BackgroundColor3 = Color3.fromRGB(52, 59, 75)
 		btn.Text = "ВИМК"
 	end
 end
@@ -1272,21 +1288,21 @@ local function rebuildSaversList()
 
 		local row = Instance.new("Frame")
 		row.Name = "SaverRow_" .. tostring(saverId)
-		row.Size = UDim2.new(1, 0, 0, 44)
-		row.BackgroundColor3 = (saverId == 100) and Color3.fromRGB(48, 42, 66) or (isEmptyZone and Color3.fromRGB(34, 48, 44) or Color3.fromRGB(37, 41, 53))
+		row.Size = UDim2.new(1, 0, 0, 46)
+		row.BackgroundColor3 = (saverId == 100) and Color3.fromRGB(48, 42, 68) or (isEmptyZone and Color3.fromRGB(32, 48, 44) or Color3.fromRGB(35, 40, 52))
 		row.BorderSizePixel = 0
 		safeSetParent(row, saversScroll)
 
 		local rowCorner = Instance.new("UICorner")
-		rowCorner.CornerRadius = UDim.new(0, 7)
+		rowCorner.CornerRadius = UDim.new(0, 8)
 		safeSetParent(rowCorner, row)
 
 		local infoLbl = Instance.new("TextLabel")
 		infoLbl.Name = "InfoLabel"
 		infoLbl.Size = UDim2.new(0.68, -6, 1, -4)
-		infoLbl.Position = UDim2.new(0, 6, 0, 2)
+		infoLbl.Position = UDim2.new(0, 8, 0, 2)
 		infoLbl.BackgroundTransparency = 1
-		infoLbl.TextColor3 = Color3.fromRGB(235, 240, 250)
+		infoLbl.TextColor3 = Color3.fromRGB(238, 243, 255)
 		infoLbl.TextSize = 10
 		infoLbl.Font = Enum.Font.GothamSemibold
 		infoLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -1300,9 +1316,9 @@ local function rebuildSaversList()
 
 		local goBtn = Instance.new("TextButton")
 		goBtn.Name = "TeleportSaverBtn_" .. tostring(saverId)
-		goBtn.Size = UDim2.new(0.32, -6, 0, 30)
-		goBtn.Position = UDim2.new(0.68, 0, 0.5, -15)
-		goBtn.BackgroundColor3 = (saverId == 100) and Color3.fromRGB(165, 80, 215) or (isEmptyZone and Color3.fromRGB(45, 145, 95) or Color3.fromRGB(48, 95, 210))
+		goBtn.Size = UDim2.new(0.30, -4, 0, 32)
+		goBtn.Position = UDim2.new(0.69, 0, 0.5, -16)
+		goBtn.BackgroundColor3 = (saverId == 100) and Color3.fromRGB(165, 80, 215) or (isEmptyZone and Color3.fromRGB(45, 145, 95) or Color3.fromRGB(56, 108, 228))
 		goBtn.BorderSizePixel = 0
 		goBtn.Text = isEmptyZone and "ТП (0/9)" or "ТП"
 		goBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -1311,7 +1327,7 @@ local function rebuildSaversList()
 		safeSetParent(goBtn, row)
 
 		local goCorner = Instance.new("UICorner")
-		goCorner.CornerRadius = UDim.new(0, 6)
+		goCorner.CornerRadius = UDim.new(0, 7)
 		safeSetParent(goCorner, goBtn)
 
 		goBtn.MouseButton1Click:Connect(function()
@@ -1326,21 +1342,21 @@ local function rebuildSaversList()
 
 	local hopRow = Instance.new("Frame")
 	hopRow.Name = "ServerHopRow"
-	hopRow.Size = UDim2.new(1, 0, 0, 44)
+	hopRow.Size = UDim2.new(1, 0, 0, 46)
 	hopRow.BackgroundColor3 = Color3.fromRGB(42, 35, 58)
 	hopRow.BorderSizePixel = 0
 	safeSetParent(hopRow, saversScroll)
 
 	local hopCorner = Instance.new("UICorner")
-	hopCorner.CornerRadius = UDim.new(0, 7)
+	hopCorner.CornerRadius = UDim.new(0, 8)
 	safeSetParent(hopCorner, hopRow)
 
 	local hopLbl = Instance.new("TextLabel")
 	hopLbl.Size = UDim2.new(0.68, -6, 1, -4)
-	hopLbl.Position = UDim2.new(0, 6, 0, 2)
+	hopLbl.Position = UDim2.new(0, 8, 0, 2)
 	hopLbl.BackgroundTransparency = 1
 	hopLbl.Text = "Інший сервер • Авто-ГУІ при вході\nЗараз на сервері: " .. tostring(currentCount) .. "/" .. tostring(maxPlr)
-	hopLbl.TextColor3 = Color3.fromRGB(210, 185, 255)
+	hopLbl.TextColor3 = Color3.fromRGB(215, 192, 255)
 	hopLbl.TextSize = 10
 	hopLbl.Font = Enum.Font.GothamSemibold
 	hopLbl.TextXAlignment = Enum.TextXAlignment.Left
@@ -1349,8 +1365,8 @@ local function rebuildSaversList()
 
 	local hopBtn = Instance.new("TextButton")
 	hopBtn.Name = "ServerHopBtn"
-	hopBtn.Size = UDim2.new(0.32, -6, 0, 30)
-	hopBtn.Position = UDim2.new(0.68, 0, 0.5, -15)
+	hopBtn.Size = UDim2.new(0.30, -4, 0, 32)
+	hopBtn.Position = UDim2.new(0.69, 0, 0.5, -16)
 	hopBtn.BackgroundColor3 = Color3.fromRGB(130, 85, 210)
 	hopBtn.BorderSizePixel = 0
 	hopBtn.Text = "ЗМІНИТИ"
@@ -1360,7 +1376,7 @@ local function rebuildSaversList()
 	safeSetParent(hopBtn, hopRow)
 
 	local hopBtnCorner = Instance.new("UICorner")
-	hopBtnCorner.CornerRadius = UDim.new(0, 6)
+	hopBtnCorner.CornerRadius = UDim.new(0, 7)
 	safeSetParent(hopBtnCorner, hopBtn)
 
 	hopBtn.MouseButton1Click:Connect(function()
