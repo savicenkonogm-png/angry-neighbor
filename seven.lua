@@ -3,6 +3,7 @@ local UserInputService = game:GetService("UserInputService")
 local TeleportService = game:GetService("TeleportService")
 local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
+local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -119,6 +120,10 @@ local i18n = {
 	uk = {
 		title = "NEXUS SAVER & CHEAT GUI [E]",
 		reopen = "ВІДКРИТИ МЕНЮ [E]",
+		loadingTitle = "ЗАВАНТАЖЕННЯ МЕНЮ...",
+		loadStep1 = "Ініціалізація інтерфейсу...",
+		loadStep2 = "Підготовка сейверів і анти-лагу...",
+		loadStep3 = "Готово! Усі функції ВИМК",
 		tabSavers = "СЕЙВЕРИ",
 		tabCheats = "ЧИТИ",
 		tabMove = "РУХ / ТП",
@@ -185,6 +190,10 @@ local i18n = {
 	en = {
 		title = "NEXUS SAVER & CHEAT GUI [E]",
 		reopen = "OPEN MENU [E]",
+		loadingTitle = "LOADING MENU...",
+		loadStep1 = "Initializing user interface...",
+		loadStep2 = "Preparing savers and anti-lag cache...",
+		loadStep3 = "Ready! All features start OFF",
 		tabSavers = "SAVERS",
 		tabCheats = "CHEATS",
 		tabMove = "MOVE / TP",
@@ -451,6 +460,93 @@ settingsPage.BackgroundTransparency = 1
 settingsPage.ClipsDescendants = true
 settingsPage.Visible = false
 safeSetParent(settingsPage, mainFrame)
+
+local loadingOverlay = Instance.new("Frame")
+loadingOverlay.Name = "LoadingOverlay"
+loadingOverlay.Size = UDim2.new(1, -16, 1, -56)
+loadingOverlay.Position = UDim2.new(0, 8, 0, 48)
+loadingOverlay.BackgroundColor3 = Color3.fromRGB(16, 19, 26)
+loadingOverlay.BackgroundTransparency = 0.02
+loadingOverlay.BorderSizePixel = 0
+loadingOverlay.ZIndex = 20
+safeSetParent(loadingOverlay, mainFrame)
+
+local loadCard = Instance.new("Frame")
+loadCard.Size = UDim2.new(1, -24, 0, 170)
+loadCard.Position = UDim2.new(0, 12, 0.5, -85)
+loadCard.BackgroundColor3 = Color3.fromRGB(24, 28, 38)
+loadCard.BorderSizePixel = 0
+loadCard.ZIndex = 21
+safeSetParent(loadCard, loadingOverlay)
+
+local loadCardCorner = Instance.new("UICorner")
+loadCardCorner.CornerRadius = UDim.new(0, 12)
+safeSetParent(loadCardCorner, loadCard)
+
+local loadCardStroke = Instance.new("UIStroke")
+loadCardStroke.Color = Color3.fromRGB(82, 134, 245)
+loadCardStroke.Thickness = 1.2
+safeSetParent(loadCardStroke, loadCard)
+
+local loadHeaderLabel = Instance.new("TextLabel")
+loadHeaderLabel.Size = UDim2.new(1, -24, 0, 26)
+loadHeaderLabel.Position = UDim2.new(0, 12, 0, 18)
+loadHeaderLabel.BackgroundTransparency = 1
+loadHeaderLabel.Text = tr("loadingTitle")
+loadHeaderLabel.TextColor3 = Color3.fromRGB(245, 248, 255)
+loadHeaderLabel.TextSize = 14
+loadHeaderLabel.Font = Enum.Font.GothamBlack
+loadHeaderLabel.TextXAlignment = Enum.TextXAlignment.Center
+loadHeaderLabel.ZIndex = 22
+safeSetParent(loadHeaderLabel, loadCard)
+
+local loadSubLabel = Instance.new("TextLabel")
+loadSubLabel.Size = UDim2.new(1, -24, 0, 22)
+loadSubLabel.Position = UDim2.new(0, 12, 0, 50)
+loadSubLabel.BackgroundTransparency = 1
+loadSubLabel.Text = tr("loadStep1")
+loadSubLabel.TextColor3 = Color3.fromRGB(178, 192, 222)
+loadSubLabel.TextSize = 11
+loadSubLabel.Font = Enum.Font.GothamSemibold
+loadSubLabel.TextXAlignment = Enum.TextXAlignment.Center
+loadSubLabel.ZIndex = 22
+safeSetParent(loadSubLabel, loadCard)
+
+local progressTrack = Instance.new("Frame")
+progressTrack.Size = UDim2.new(1, -32, 0, 14)
+progressTrack.Position = UDim2.new(0, 16, 0, 88)
+progressTrack.BackgroundColor3 = Color3.fromRGB(36, 42, 56)
+progressTrack.BorderSizePixel = 0
+progressTrack.ZIndex = 22
+safeSetParent(progressTrack, loadCard)
+
+local progressTrackCorner = Instance.new("UICorner")
+progressTrackCorner.CornerRadius = UDim.new(0, 7)
+safeSetParent(progressTrackCorner, progressTrack)
+
+local progressFill = Instance.new("Frame")
+progressFill.Size = UDim2.new(0, 0, 1, 0)
+progressFill.Position = UDim2.new(0, 0, 0, 0)
+progressFill.BackgroundColor3 = Color3.fromRGB(82, 134, 245)
+progressFill.BorderSizePixel = 0
+progressFill.ZIndex = 23
+safeSetParent(progressFill, progressTrack)
+
+local progressFillCorner = Instance.new("UICorner")
+progressFillCorner.CornerRadius = UDim.new(0, 7)
+safeSetParent(progressFillCorner, progressFill)
+
+local loadPercentLabel = Instance.new("TextLabel")
+loadPercentLabel.Size = UDim2.new(1, -24, 0, 24)
+loadPercentLabel.Position = UDim2.new(0, 12, 0, 114)
+loadPercentLabel.BackgroundTransparency = 1
+loadPercentLabel.Text = "0%"
+loadPercentLabel.TextColor3 = Color3.fromRGB(115, 232, 168)
+loadPercentLabel.TextSize = 13
+loadPercentLabel.Font = Enum.Font.GothamBold
+loadPercentLabel.TextXAlignment = Enum.TextXAlignment.Center
+loadPercentLabel.ZIndex = 22
+safeSetParent(loadPercentLabel, loadCard)
 
 local activeTabName = "savers"
 
@@ -878,8 +974,8 @@ local redThemeBtn = makeThemeSwatchBtn(0.51, 48, Color3.fromRGB(185, 58, 82))
 local emeraldThemeBtn = makeThemeSwatchBtn(0.02, 81, Color3.fromRGB(40, 148, 102))
 local purpleThemeBtn = makeThemeSwatchBtn(0.51, 81, Color3.fromRGB(124, 72, 206))
 
-local resetCard, resetTitle, resetDesc = createToggleCard(settingsScroll)
-resetCard.Size = UDim2.new(1, -6, 0, 62)
+local resetBtn, resetTitle, resetDesc = createToggleCard(settingsScroll)
+resetBtn.Parent.Size = UDim2.new(1, -6, 0, 62)
 
 local footerBar = Instance.new("Frame")
 footerBar.Size = UDim2.new(1, -20, 0, 22)
@@ -965,9 +1061,12 @@ local function refreshAllTextsAndTheme()
 	accentLine.BackgroundColor3 = th.accent
 	mainStroke.Color = th.stroke
 	reopenStroke.Color = th.accent
+	loadCardStroke.Color = th.accent
+	progressFill.BackgroundColor3 = th.accent
 
 	titleLabel.Text = tr("title")
 	reopenBtn.Text = tr("reopen")
+	loadHeaderLabel.Text = tr("loadingTitle")
 	saversTabBtn.Text = tr("tabSavers")
 	cheatsTabBtn.Text = tr("tabCheats")
 	moveTabBtn.Text = tr("tabMove")
@@ -1032,6 +1131,55 @@ local function refreshAllTextsAndTheme()
 	setToggleVisual(speedJumpBtn, speedJumpEnabled)
 
 	refreshTabsVisual()
+end
+
+local function playLoadingAnimation()
+	loadingOverlay.Visible = true
+	loadingOverlay.BackgroundTransparency = 0.02
+	progressFill.Size = UDim2.new(0, 0, 1, 0)
+	loadPercentLabel.Text = "0%"
+	loadSubLabel.Text = tr("loadStep1")
+
+	local t1 = TweenService:Create(progressFill, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = UDim2.new(0.42, 0, 1, 0)
+	})
+	t1:Play()
+	for i = 1, 42 do
+		loadPercentLabel.Text = tostring(i) .. "%"
+		task.wait(0.01)
+	end
+
+	loadSubLabel.Text = tr("loadStep2")
+	local t2 = TweenService:Create(progressFill, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = UDim2.new(0.82, 0, 1, 0)
+	})
+	t2:Play()
+	for i = 43, 82 do
+		loadPercentLabel.Text = tostring(i) .. "%"
+		task.wait(0.01)
+	end
+
+	loadSubLabel.Text = tr("loadStep3")
+	local t3 = TweenService:Create(progressFill, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Size = UDim2.new(1, 0, 1, 0)
+	})
+	t3:Play()
+	for i = 83, 100 do
+		loadPercentLabel.Text = tostring(i) .. "%"
+		task.wait(0.008)
+	end
+
+	local fadeOverlay = TweenService:Create(loadingOverlay, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		BackgroundTransparency = 1
+	})
+	local fadeCard = TweenService:Create(loadCard, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		BackgroundTransparency = 1
+	})
+	fadeOverlay:Play()
+	fadeCard:Play()
+	task.wait(0.32)
+	loadingOverlay.Visible = false
+	loadingOverlay:Destroy()
 end
 
 speedDownBtn.MouseButton1Click:Connect(function()
@@ -2095,3 +2243,4 @@ Players.PlayerRemoving:Connect(rebuildSaversList)
 refreshAllTextsAndTheme()
 rebuildSaversList()
 statusLabel.Text = tr("statusReady")
+task.spawn(playLoadingAnimation)
